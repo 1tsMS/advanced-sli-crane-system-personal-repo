@@ -1,0 +1,161 @@
+{
+ "ok": true,
+ "id": "lift_20261117_162856",
+ "name": "E1-after-idle-1",
+ "operator": "MS",
+ "note": "",
+ "startedAt": "2026-11-17T16:28:56",
+ "tipWarnPct": 30.0,
+ "durationS": 121.48,
+ "samples": 6075,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 0.949,
+  "peakKg": 0.95,
+  "ratedKg": 0.79,
+  "meanPct": 120.0,
+  "peakPct": 120.3
+ },
+ "pickups": [
+  {
+   "t": 0.01,
+   "staticKg": 0.949,
+   "peakKg": 0.95,
+   "daf": 1.001,
+   "snatch": false,
+   "heldS": 121.5
+  }
+ ],
+ "phases": [
+  {
+   "name": "pick-up",
+   "t0": 0.01,
+   "t1": 0.99
+  },
+  {
+   "name": "hold",
+   "t0": 1.01,
+   "t1": 121.49
+  }
+ ],
+ "phaseTotals": {
+  "pick-up": 0.98,
+  "hold": 120.48
+ },
+ "safety": {
+  "warnEntries": 0,
+  "cutEntries": 1,
+  "warnS": 0,
+  "cutS": 121.5,
+  "tipWarnS": 0,
+  "minTipMargin": null,
+  "modes": [
+   "OFF"
+  ],
+  "refusals": 0,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.001,
+  "jogs": 0,
+  "jogsPerMin": 0.0,
+  "reversals": 0,
+  "reversalsPerMin": 0.0,
+  "meanRippleG": 0.0,
+  "swingStopRippleG": null,
+  "stops": []
+ },
+ "efficiency": {
+  "idleS": 121.5,
+  "idleFrac": 1.0
+ },
+ "dynamics": {
+  "peakAccel": 10.04,
+  "peakJerk": 1000.5,
+  "shocks": [
+   {
+    "t": 43.97,
+    "accel": 9.96,
+    "jerk": 1000.5,
+    "cause": "unexplained"
+   }
+  ]
+ },
+ "penalty": {
+  "points": 263.0,
+  "items": [
+   {
+    "what": "Entries into CUT",
+    "value": 1,
+    "points": 10.0
+   },
+   {
+    "what": "Seconds in CUT",
+    "value": 121.5,
+    "points": 243.0
+   },
+   {
+    "what": "SLI not armed",
+    "value": 1,
+    "points": 10.0
+   }
+  ]
+ },
+ "score": {
+  "total": 45.0,
+  "grade": "D",
+  "safety": 0.0,
+  "smoothness": 35.0,
+  "efficiency": 10.0,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 1.0,
+   "reversals": 1.0,
+   "idle": 0.0,
+   "jogRate": 1.0
+  }
+ },
+ "flags": [
+  {
+   "t": 0.0,
+   "level": "warn",
+   "text": "SLI mode during lift: OFF"
+  },
+  {
+   "t": 0.01,
+   "level": "crit",
+   "text": "SLI CUT for 121.5 s (peak 120 %)"
+  },
+  {
+   "t": 43.97,
+   "level": "info",
+   "text": "Boom-tip shock 10.0 m/s\u00b2 (jerk 1000 m/s\u00b3): unexplained"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": []
+}

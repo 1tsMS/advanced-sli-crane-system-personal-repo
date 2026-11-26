@@ -22,7 +22,7 @@ interface MotorControlsProps {
   shaping: ShapingState | null;
 }
 
-/** Swing input shaping (ZV on the Mega). The ESP32 confirms with $SHP. */
+/** Swing input shaping (ZVD on the Mega). The ESP32 confirms with $SHP. */
 function ShapingToggle({ shaping }: { shaping: ShapingState | null }) {
   const [busy, setBusy] = useState(false);
   const on = !!shaping?.on;

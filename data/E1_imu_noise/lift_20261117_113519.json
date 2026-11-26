@@ -1,0 +1,173 @@
+{
+ "ok": true,
+ "id": "lift_20261117_113519",
+ "name": "EMI idle off-on (11:35)",
+ "operator": "MS",
+ "note": "SMPS off 0-30 s, on idle after. No box. 3-6 bad reads/s, ~0 FAULT. Setup at 11:35: probably the Mega JST unplugged (confirm).",
+ "startedAt": "2026-11-17T11:35:19",
+ "tipWarnPct": 30.0,
+ "durationS": 79.16,
+ "samples": 3959,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 0.0,
+  "peakKg": 0.0,
+  "ratedKg": null,
+  "meanPct": null,
+  "peakPct": null
+ },
+ "pickups": [],
+ "phases": [
+  {
+   "name": "idle",
+   "t0": 0.01,
+   "t1": 79.17
+  }
+ ],
+ "phaseTotals": {
+  "idle": 79.16
+ },
+ "safety": {
+  "warnEntries": 0,
+  "cutEntries": 0,
+  "warnS": 0,
+  "cutS": 0,
+  "tipWarnS": 0,
+  "minTipMargin": null,
+  "modes": [
+   "ARMED"
+  ],
+  "refusals": 0,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.0,
+  "jogs": 0,
+  "jogsPerMin": 0.0,
+  "reversals": 0,
+  "reversalsPerMin": 0.0,
+  "meanRippleG": 0.0,
+  "swingStopRippleG": null,
+  "stops": []
+ },
+ "efficiency": {
+  "idleS": 79.2,
+  "idleFrac": 1.0
+ },
+ "dynamics": {
+  "peakAccel": 10.6,
+  "peakJerk": 1514.4,
+  "shocks": [
+   {
+    "t": 49.51,
+    "accel": 9.96,
+    "jerk": 942.6,
+    "cause": "unexplained"
+   },
+   {
+    "t": 60.97,
+    "accel": 9.95,
+    "jerk": 1056.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 69.25,
+    "accel": 9.65,
+    "jerk": 1021.3,
+    "cause": "unexplained"
+   },
+   {
+    "t": 74.19,
+    "accel": 10.58,
+    "jerk": 1514.4,
+    "cause": "unexplained"
+   }
+  ]
+ },
+ "penalty": {
+  "points": 0.0,
+  "items": []
+ },
+ "score": {
+  "total": 85.0,
+  "grade": "A",
+  "safety": 40.0,
+  "smoothness": 35.0,
+  "efficiency": 10.0,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 1.0,
+   "reversals": 1.0,
+   "idle": 0.0,
+   "jogRate": 1.0
+  }
+ },
+ "flags": [
+  {
+   "t": 0.0,
+   "level": "info",
+   "text": "No load detected on the hook"
+  },
+  {
+   "t": 49.51,
+   "level": "info",
+   "text": "Boom-tip shock 10.0 m/s\u00b2 (jerk 943 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 60.97,
+   "level": "info",
+   "text": "Boom-tip shock 9.9 m/s\u00b2 (jerk 1056 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 69.25,
+   "level": "info",
+   "text": "Boom-tip shock 9.7 m/s\u00b2 (jerk 1021 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 74.19,
+   "level": "info",
+   "text": "Boom-tip shock 10.6 m/s\u00b2 (jerk 1514 m/s\u00b3): unexplained"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": [
+  {
+   "t": 48.013,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 143493,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 48.032,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 143513,
+   "text": "OK,0.0"
+  }
+ ]
+}

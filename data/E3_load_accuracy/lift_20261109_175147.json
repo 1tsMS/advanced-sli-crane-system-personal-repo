@@ -1,0 +1,625 @@
+{
+ "ok": true,
+ "id": "lift_20261109_175147",
+ "operator": "MS",
+ "note": "New top, rope only on the load cell. No hysteresis. Raw = 1.148 cos(boom + 6 deg), -32 % at 45 deg. No correction. SLI off.",
+ "startedAt": "2026-11-09T17:51:47",
+ "tipWarnPct": 30.0,
+ "durationS": 80.44,
+ "samples": 4023,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 1.106,
+  "peakKg": 1.119,
+  "ratedKg": 0.796,
+  "meanPct": 116.6,
+  "peakPct": 136.8
+ },
+ "pickups": [
+  {
+   "t": 5.2,
+   "staticKg": 1.104,
+   "peakKg": 1.113,
+   "daf": 1.008,
+   "snatch": false,
+   "heldS": 42.8
+  },
+  {
+   "t": 50.12,
+   "staticKg": 1.106,
+   "peakKg": 1.119,
+   "daf": 1.012,
+   "snatch": false,
+   "heldS": 17.6
+  }
+ ],
+ "phases": [
+  {
+   "name": "idle",
+   "t0": 0.01,
+   "t1": 1.91
+  },
+  {
+   "name": "approach",
+   "t0": 1.94,
+   "t1": 4.89
+  },
+  {
+   "name": "pick-up",
+   "t0": 4.92,
+   "t1": 6.2
+  },
+  {
+   "name": "hoist",
+   "t0": 6.21,
+   "t1": 26.32
+  },
+  {
+   "name": "hold",
+   "t0": 26.34,
+   "t1": 27.1
+  },
+  {
+   "name": "hoist",
+   "t0": 27.11,
+   "t1": 47.2
+  },
+  {
+   "name": "set-down",
+   "t0": 47.22,
+   "t1": 48.26
+  },
+  {
+   "name": "approach",
+   "t0": 48.28,
+   "t1": 48.6
+  },
+  {
+   "name": "idle",
+   "t0": 48.62,
+   "t1": 49.0
+  },
+  {
+   "name": "approach",
+   "t0": 49.02,
+   "t1": 49.82
+  },
+  {
+   "name": "pick-up",
+   "t0": 49.84,
+   "t1": 51.12
+  },
+  {
+   "name": "hoist",
+   "t0": 51.14,
+   "t1": 53.74
+  },
+  {
+   "name": "hold",
+   "t0": 53.76,
+   "t1": 56.66
+  },
+  {
+   "name": "hoist",
+   "t0": 56.68,
+   "t1": 59.12
+  },
+  {
+   "name": "hold",
+   "t0": 59.14,
+   "t1": 60.82
+  },
+  {
+   "name": "hoist",
+   "t0": 60.84,
+   "t1": 62.22
+  },
+  {
+   "name": "hold",
+   "t0": 62.24,
+   "t1": 63.4
+  },
+  {
+   "name": "hoist",
+   "t0": 63.42,
+   "t1": 64.86
+  },
+  {
+   "name": "hold",
+   "t0": 64.88,
+   "t1": 65.34
+  },
+  {
+   "name": "hoist",
+   "t0": 65.36,
+   "t1": 66.98
+  },
+  {
+   "name": "set-down",
+   "t0": 67.0,
+   "t1": 68.04
+  },
+  {
+   "name": "approach",
+   "t0": 68.06,
+   "t1": 71.1
+  },
+  {
+   "name": "idle",
+   "t0": 71.12,
+   "t1": 80.46
+  }
+ ],
+ "phaseTotals": {
+  "idle": 11.62,
+  "approach": 7.11,
+  "pick-up": 2.56,
+  "hoist": 49.68,
+  "hold": 6.96,
+  "set-down": 2.08
+ },
+ "safety": {
+  "warnEntries": 6,
+  "cutEntries": 5,
+  "warnS": 4.3,
+  "cutS": 52.6,
+  "tipWarnS": 0,
+  "minTipMargin": null,
+  "modes": [
+   "OFF"
+  ],
+  "refusals": 0,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.012,
+  "jogs": 7,
+  "jogsPerMin": 5.2,
+  "reversals": 3,
+  "reversalsPerMin": 2.2,
+  "meanRippleG": 2.0,
+  "swingStopRippleG": null,
+  "stops": [
+   {
+    "t": 53.76,
+    "axis": "boom",
+    "rippleG": 1.7,
+    "shaped": false
+   },
+   {
+    "t": 59.14,
+    "axis": "boom",
+    "rippleG": 2.2,
+    "shaped": false
+   }
+  ]
+ },
+ "efficiency": {
+  "idleS": 18.7,
+  "idleFrac": 0.233
+ },
+ "dynamics": {
+  "peakAccel": 9.51,
+  "peakJerk": 998.1,
+  "shocks": [
+   {
+    "t": 9.41,
+    "accel": 3.96,
+    "jerk": 309.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 12.1,
+    "accel": 1.76,
+    "jerk": 229.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 14.71,
+    "accel": 1.53,
+    "jerk": 100.7,
+    "cause": "unexplained"
+   },
+   {
+    "t": 17.32,
+    "accel": 2.4,
+    "jerk": 225.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 26.38,
+    "accel": 1.36,
+    "jerk": 87.5,
+    "cause": "boom stop"
+   },
+   {
+    "t": 28.94,
+    "accel": 8.16,
+    "jerk": 998.1,
+    "cause": "unexplained"
+   },
+   {
+    "t": 32.0,
+    "accel": 1.19,
+    "jerk": 64.4,
+    "cause": "unexplained"
+   },
+   {
+    "t": 33.48,
+    "accel": 8.32,
+    "jerk": 801.6,
+    "cause": "unexplained"
+   },
+   {
+    "t": 34.32,
+    "accel": 9.51,
+    "jerk": 974.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 35.0,
+    "accel": 1.02,
+    "jerk": 111.7,
+    "cause": "unexplained"
+   },
+   {
+    "t": 51.4,
+    "accel": 2.96,
+    "jerk": 310.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 61.74,
+    "accel": 3.25,
+    "jerk": 369.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 64.04,
+    "accel": 2.57,
+    "jerk": 359.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 71.04,
+    "accel": 2.64,
+    "jerk": 394.0,
+    "cause": "boom stop"
+   },
+   {
+    "t": 75.54,
+    "accel": 1.16,
+    "jerk": 47.3,
+    "cause": "unexplained"
+   }
+  ]
+ },
+ "penalty": {
+  "points": 185.4,
+  "items": [
+   {
+    "what": "Entries into CUT",
+    "value": 5,
+    "points": 50.0
+   },
+   {
+    "what": "Entries into WARN",
+    "value": 6,
+    "points": 18.0
+   },
+   {
+    "what": "Seconds in CUT",
+    "value": 52.6,
+    "points": 105.2
+   },
+   {
+    "what": "Seconds in WARN",
+    "value": 4.3,
+    "points": 2.2
+   },
+   {
+    "what": "SLI not armed",
+    "value": 1,
+    "points": 10.0
+   }
+  ]
+ },
+ "score": {
+  "total": 51.9,
+  "grade": "D",
+  "safety": 0.0,
+  "smoothness": 32.7,
+  "efficiency": 19.2,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 0.96,
+   "reversals": 0.78,
+   "idle": 0.61,
+   "jogRate": 1.0
+  }
+ },
+ "flags": [
+  {
+   "t": 0.0,
+   "level": "warn",
+   "text": "SLI mode during lift: OFF"
+  },
+  {
+   "t": 5.95,
+   "level": "warn",
+   "text": "SLI WARN for 0.2 s (peak 98 %)"
+  },
+  {
+   "t": 6.21,
+   "level": "crit",
+   "text": "SLI CUT for 19.6 s (peak 137 %)"
+  },
+  {
+   "t": 9.41,
+   "level": "info",
+   "text": "Boom-tip shock 4.0 m/s\u00b2 (jerk 310 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 12.1,
+   "level": "info",
+   "text": "Boom-tip shock 1.8 m/s\u00b2 (jerk 230 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 14.71,
+   "level": "info",
+   "text": "Boom-tip shock 1.5 m/s\u00b2 (jerk 101 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 17.32,
+   "level": "info",
+   "text": "Boom-tip shock 2.4 m/s\u00b2 (jerk 226 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 25.82,
+   "level": "warn",
+   "text": "SLI WARN for 1.3 s (peak 97 %)"
+  },
+  {
+   "t": 26.38,
+   "level": "info",
+   "text": "Boom-tip shock 1.4 m/s\u00b2 (jerk 88 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 27.76,
+   "level": "warn",
+   "text": "SLI WARN for 2.1 s (peak 100 %)"
+  },
+  {
+   "t": 28.94,
+   "level": "info",
+   "text": "Boom-tip shock 8.2 m/s\u00b2 (jerk 998 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 29.89,
+   "level": "crit",
+   "text": "SLI CUT for 1.6 s (peak 108 %)"
+  },
+  {
+   "t": 31.98,
+   "level": "crit",
+   "text": "SLI CUT for 15.4 s (peak 135 %)"
+  },
+  {
+   "t": 32.0,
+   "level": "info",
+   "text": "Boom-tip shock 1.2 m/s\u00b2 (jerk 64 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 33.48,
+   "level": "info",
+   "text": "Boom-tip shock 8.3 m/s\u00b2 (jerk 802 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 34.32,
+   "level": "info",
+   "text": "Boom-tip shock 9.5 m/s\u00b2 (jerk 974 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 35.0,
+   "level": "info",
+   "text": "Boom-tip shock 1.0 m/s\u00b2 (jerk 112 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 47.36,
+   "level": "warn",
+   "text": "SLI WARN for 0.2 s (peak 96 %)"
+  },
+  {
+   "t": 50.78,
+   "level": "warn",
+   "text": "SLI WARN for 0.2 s (peak 99 %)"
+  },
+  {
+   "t": 50.96,
+   "level": "crit",
+   "text": "SLI CUT for 6.8 s (peak 128 %)"
+  },
+  {
+   "t": 51.4,
+   "level": "info",
+   "text": "Boom-tip shock 3.0 m/s\u00b2 (jerk 310 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 57.8,
+   "level": "crit",
+   "text": "SLI CUT for 9.2 s (peak 126 %)"
+  },
+  {
+   "t": 61.74,
+   "level": "info",
+   "text": "Boom-tip shock 3.2 m/s\u00b2 (jerk 370 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 64.04,
+   "level": "info",
+   "text": "Boom-tip shock 2.6 m/s\u00b2 (jerk 359 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 67.04,
+   "level": "warn",
+   "text": "SLI WARN for 0.2 s (peak 95 %)"
+  },
+  {
+   "t": 71.04,
+   "level": "info",
+   "text": "Boom-tip shock 2.6 m/s\u00b2 (jerk 394 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 75.54,
+   "level": "info",
+   "text": "Boom-tip shock 1.2 m/s\u00b2 (jerk 47 m/s\u00b3): unexplained"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": [
+  {
+   "t": 5.937,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 398762,
+   "text": "WARN,90.8"
+  },
+  {
+   "t": 6.197,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 399022,
+   "text": "CUT,101.2"
+  },
+  {
+   "t": 25.797,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 418622,
+   "text": "WARN,97.0"
+  },
+  {
+   "t": 27.159,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 419982,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 27.658,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 420482,
+   "text": "OK,89.4"
+  },
+  {
+   "t": 27.738,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 420562,
+   "text": "WARN,90.1"
+  },
+  {
+   "t": 29.878,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 422702,
+   "text": "CUT,101.3"
+  },
+  {
+   "t": 31.459,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 424282,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 31.957,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 424782,
+   "text": "CUT,110.0"
+  },
+  {
+   "t": 47.34,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 440162,
+   "text": "WARN,96.0"
+  },
+  {
+   "t": 47.519,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 440342,
+   "text": "OK,81.3"
+  },
+  {
+   "t": 50.758,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 443582,
+   "text": "WARN,93.2"
+  },
+  {
+   "t": 50.938,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 443762,
+   "text": "CUT,104.3"
+  },
+  {
+   "t": 57.758,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 450582,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 57.778,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 450602,
+   "text": "CUT,125.6"
+  },
+  {
+   "t": 67.02,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 459842,
+   "text": "WARN,95.1"
+  },
+  {
+   "t": 67.218,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 460042,
+   "text": "OK,82.6"
+  }
+ ],
+ "name": "New top: raw load vs angle"
+}

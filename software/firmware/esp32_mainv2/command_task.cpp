@@ -58,7 +58,8 @@ static uint8_t      _refusedDir[5];      // last refused dir per axis (+1), 0 = 
 
 // ---- Swing input shaping (the shaper itself runs on the Mega) ----
 static bool          _shapeOn       = false;
-static float         _shapeLenOvr   = 0.0f;   // mm, 0 = from the hook drop
+static float         _shapeLoadMm   = SHAPER_LOAD_CG_MM;  // load offset below the hook tip (SHP 1 L sets it)
+static float         _shapeLenOvr   = 0.0f;   // fixed L, only if the hook drop was unknown at SHP 1 L
 static uint16_t      _shapeSentMs   = 0;      // T/2 last sent to the Mega
 static float         _shapeLenMm    = 0.0f;
 static unsigned long _shapeLastTxMs = 0;
@@ -79,15 +80,19 @@ static void driverIdleTick(bool force) {
     _drvLastTxMs = now;
 }
 
-/** Keep the Mega's T/2 in step with the hook drop; resend now and then in case it reset. */
-static void shaperTick(bool force) {
-    if (!_shapeOn || !_mega) return;
+static float readHookDrop() {
     float hookDrop = NAN;
     if (xSemaphoreTake(sensorMutex, pdMS_TO_TICKS(2)) == pdTRUE) {
         hookDrop = sensorData.hookDropMM;
         xSemaphoreGive(sensorMutex);
     }
-    const float    L    = shaper_lengthMm(hookDrop, _shapeLenOvr, SHAPER_LOAD_CG_MM,
+    return hookDrop;
+}
+
+/** Keep the Mega's T/2 in step with the hook drop; resend now and then in case it reset. */
+static void shaperTick(bool force) {
+    if (!_shapeOn || !_mega) return;
+    const float    L    = shaper_lengthMm(readHookDrop(), _shapeLenOvr, _shapeLoadMm,
                                           SHAPER_L_MIN_MM, SHAPER_L_MAX_MM);
     const uint16_t half = shaper_halfPeriodMs(L);
     const unsigned long now = millis();
@@ -256,8 +261,15 @@ void commandTask(void* pvParameters) {
 
                     case CMD_SHAPE: {
                         if (cmd.shapeOn) {
-                            _shapeOn     = true;
-                            _shapeLenOvr = cmd.shapeLenMm;
+                            _shapeOn = true;
+                            if (cmd.shapeLenMm > 0.0f) {
+                                // L = length measured from a timed free swing. Keep it as an
+                                // offset below the hook so L follows the rope when it winches.
+                                // Without L the last calibration stays (default after boot).
+                                const float off = shaper_loadOffsetMm(cmd.shapeLenMm, readHookDrop());
+                                if (isfinite(off)) { _shapeLoadMm = off; _shapeLenOvr = 0.0f; }
+                                else               { _shapeLenOvr = cmd.shapeLenMm; }
+                            }
                             shaperTick(true);   // sends I1 P.. and $SHP
                         } else {
                             _shapeOn = false;

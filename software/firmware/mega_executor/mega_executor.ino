@@ -14,7 +14,7 @@
 
 #include <Arduino.h>
 #include <ctype.h>
-#include "zv_shaper.h"
+#include "zvd_shaper.h"
 
 // ======================== RAMPS 1.4 PIN DEFINITIONS ========================
 // X-axis: Swing
@@ -81,28 +81,28 @@ bool idleRelease = IDLE_RELEASE_DEFAULT;
 
 StepperState motors[3] = {
     // pins                          accel (steps/s^2), then runtime state
-    {SWING_STEP, SWING_DIR, SWING_EN,     0.0f, false, 0, 0, 0, 1000, 0, 0, false, 0},  // M1 = Swing (no ramp: ZV input shaping below)
+    {SWING_STEP, SWING_DIR, SWING_EN,     0.0f, false, 0, 0, 0, 1000, 0, 0, false, 0},  // M1 = Swing (no ramp: ZVD input shaping below)
     {LIFT_STEP,  LIFT_DIR,  LIFT_EN,   1500.0f, false, 0, 0, 0, 1000, 0, 0, false, 0},  // M2 = Lift   <- TUNE HERE
     {TELE_STEP,  TELE_DIR,  TELE_EN,      0.0f, false, 0, 0, 0, 1000, 0, 0, false, 0}   // M3 = Telescope (no ramp)
 };
 unsigned long lastRampUs = 0;
 
 // ======================== INPUT SHAPING (swing only) ========================
-// Zero-vibration (ZV) shaper on the swing speed reference. Every change of the
-// commanded speed is applied in two equal halves: half now, half T/2 later
-// (T = pendulum period of the hanging load). The sway the first half excites
-// is cancelled by the second half, so the load arrives without residual swing.
-// For an undamped pendulum ZV = two impulses of 0.5 at 0 and T/2.
+// Zero-vibration-derivative (ZVD) shaper on the swing speed reference. Every
+// change of the commanded speed is applied in three steps: 1/4 now, 1/2 at T/2,
+// the last 1/4 at T (T = pendulum period of the hanging load). The sway the
+// steps excite cancels, and unlike plain ZV (1/2 + 1/2) it still cancels well
+// when T is off by 20 % (load CG guessed, rope length drifting).
 //   I1 P<ms>   shaping on, P = T/2 in ms (the ESP32 computes it from the hook drop)
 //   I0         shaping off
 // Shaped: starts, speed changes and operator releases (M0 A1 G1).
 // NOT shaped: E-stop (T0), SLI cuts and plain M0 A1, dead-man. Those stop now.
-// The queue math lives in zv_shaper.h (unit-tested on the PC).
+// The queue math lives in zvd_shaper.h (unit-tested on the PC).
 #define SHAPER_MIN_MS   50UL
 #define SHAPER_MAX_MS 1000UL
 
-bool     shapeOn = false;
-ZvShaper shaper;     // signed swing speed reference, + = DIR HIGH (D1)
+bool      shapeOn = false;
+ZvdShaper shaper;    // signed swing speed reference, + = DIR HIGH (D1)
 
 // ======================== SERIAL BUFFERS ========================
 // One line buffer per port: with a shared buffer, a byte arriving on USB
@@ -160,7 +160,7 @@ void loop() {
     unsigned long nowMs = millis();
     for (int i = 0; i < 3; i++) {
         // A shaped swing finishing its release tail (reference already 0) gets
-        // no more commands by design; it ends by itself within T/2.
+        // no more commands by design; it ends by itself within T.
         const bool held = (i == 0 && shapeOn) ? (shaper.ref() != 0.0f) : motors[i].running;
         if (held && (nowMs - motors[i].lastCmdMs) > MOTION_TIMEOUT_MS) {
             hardStop(motors[i]);
@@ -235,7 +235,7 @@ void hardStop(StepperState& m) {
 }
 
 // ======================== SHAPER ========================
-/** New swing reference: the first half applies now, the second T/2 later. */
+/** New swing reference: 1/4 applies now, 1/2 at T/2, the last 1/4 at T. */
 void shaperSetRef(float ref, unsigned long nowMs) {
     shaper.setRef(ref, nowMs);
     shaperUpdate(nowMs);

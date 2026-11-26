@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this hardware, software or data, please cite it as below."
+title: "OpenASLI Crane: an open-source instrumented telescopic crane testbed for load-safety and anti-sway experiments"
+version: 1.0.0
+license: [CERN-OHL-P-2.0, MIT, CC-BY-4.0]
+repository-code: "https://github.com/1tsMS/advanced-sli-crane-system-personal-repo"
+authors:
+  - family-names: Chogle
+    given-names: Mohammed Salah
+    orcid: "https://orcid.org/0009-0006-9579-7658"
+    affiliation: "Vivekanand Education Society's Institute of Technology, Mumbai"
+  - family-names: Kalsekar
+    given-names: Ali
+    orcid: "https://orcid.org/0009-0008-4891-7404"
+    affiliation: "Vivekanand Education Society's Institute of Technology, Mumbai"
+  - family-names: Kadam
+    given-names: Aayush
+    affiliation: "Vivekanand Education Society's Institute of Technology, Mumbai"
+  - family-names: Narayanan
+    given-names: Gopalkrishnan
+    affiliation: "Vivekanand Education Society's Institute of Technology, Mumbai"

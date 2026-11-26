@@ -1,0 +1,169 @@
+{
+ "ok": true,
+ "id": "lift_20261109_210322",
+ "name": "E1-hold-1",
+ "operator": "MS",
+ "note": "",
+ "startedAt": "2026-11-09T21:03:22",
+ "tipWarnPct": 30.0,
+ "durationS": 135.92,
+ "samples": 6796,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 1.068,
+  "peakKg": 1.069,
+  "ratedKg": 0.789,
+  "meanPct": 135.3,
+  "peakPct": 135.4
+ },
+ "pickups": [
+  {
+   "t": 0.01,
+   "staticKg": 1.068,
+   "peakKg": 1.068,
+   "daf": 1.0,
+   "snatch": false,
+   "heldS": 135.9
+  }
+ ],
+ "phases": [
+  {
+   "name": "pick-up",
+   "t0": 0.01,
+   "t1": 1.0
+  },
+  {
+   "name": "hold",
+   "t0": 1.02,
+   "t1": 135.93
+  }
+ ],
+ "phaseTotals": {
+  "pick-up": 0.99,
+  "hold": 134.91
+ },
+ "safety": {
+  "warnEntries": 0,
+  "cutEntries": 2,
+  "warnS": 0,
+  "cutS": 135.9,
+  "tipWarnS": 0,
+  "minTipMargin": null,
+  "modes": [
+   "OFF"
+  ],
+  "refusals": 0,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.0,
+  "jogs": 0,
+  "jogsPerMin": 0.0,
+  "reversals": 0,
+  "reversalsPerMin": 0.0,
+  "meanRippleG": 0.0,
+  "swingStopRippleG": null,
+  "stops": []
+ },
+ "efficiency": {
+  "idleS": 135.9,
+  "idleFrac": 1.0
+ },
+ "dynamics": {
+  "peakAccel": 1.22,
+  "peakJerk": 153.6,
+  "shocks": []
+ },
+ "penalty": {
+  "points": 301.8,
+  "items": [
+   {
+    "what": "Entries into CUT",
+    "value": 2,
+    "points": 20.0
+   },
+   {
+    "what": "Seconds in CUT",
+    "value": 135.9,
+    "points": 271.8
+   },
+   {
+    "what": "SLI not armed",
+    "value": 1,
+    "points": 10.0
+   }
+  ]
+ },
+ "score": {
+  "total": 45.0,
+  "grade": "D",
+  "safety": 0.0,
+  "smoothness": 35.0,
+  "efficiency": 10.0,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 1.0,
+   "reversals": 1.0,
+   "idle": 0.0,
+   "jogRate": 1.0
+  }
+ },
+ "flags": [
+  {
+   "t": 0.0,
+   "level": "warn",
+   "text": "SLI mode during lift: OFF"
+  },
+  {
+   "t": 0.01,
+   "level": "crit",
+   "text": "SLI CUT for 98.8 s (peak 135 %)"
+  },
+  {
+   "t": 98.87,
+   "level": "crit",
+   "text": "SLI CUT for 37.1 s (peak 135 %)"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": [
+  {
+   "t": 98.831,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 1903165,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 98.851,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 1903185,
+   "text": "CUT,135.3"
+  }
+ ]
+}

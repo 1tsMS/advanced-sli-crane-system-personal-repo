@@ -236,9 +236,11 @@ enum CalCommand : uint8_t {
 // repeated (dashboard: every 100 ms while held). Same value in mega_executor.ino.
 #define MOTION_TIMEOUT_MS  400
 
-// Swing input shaping (ZV, runs on the Mega). Pendulum length L = hook drop +
-// hook tip to load centre of mass (a guess for small test weights; SHP 1 L<mm>
-// overrides L from the dashboard). T/2 = pi * sqrt(L / g).
+// Swing input shaping (ZVD, runs on the Mega). Pendulum length L = hook drop +
+// load offset below the hook tip; T/2 = pi * sqrt(L / g). The offset below is the
+// boot default (small test weights). For a real load time a free swing and send
+// SHP 1 L<g (T/2pi)^2 in mm>: the ESP32 keeps L - hook drop as the new offset, so
+// L then follows the winch. (20 Nov box: T = 1.00 s -> L 248.)
 #define SHAPER_LOAD_CG_MM     25.0f
 #define SHAPER_L_MIN_MM       50.0f
 #define SHAPER_L_MAX_MM     1500.0f

@@ -1,0 +1,1445 @@
+{
+ "ok": true,
+ "id": "lift_20261119_144453",
+ "name": "E5-SA-med2",
+ "operator": "MS",
+ "note": "",
+ "startedAt": "2026-11-19T14:44:53",
+ "tipWarnPct": 30.0,
+ "durationS": 136.08,
+ "samples": 6805,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 0.934,
+  "peakKg": 0.936,
+  "ratedKg": 1.02,
+  "meanPct": 89.6,
+  "peakPct": 100.2
+ },
+ "pickups": [
+  {
+   "t": 11.51,
+   "staticKg": 0.931,
+   "peakKg": 0.93,
+   "daf": 0.999,
+   "snatch": false,
+   "heldS": 82.4
+  },
+  {
+   "t": 99.44,
+   "staticKg": 0.934,
+   "peakKg": 0.935,
+   "daf": 1.001,
+   "snatch": false,
+   "heldS": 34.7
+  }
+ ],
+ "phases": [
+  {
+   "name": "idle",
+   "t0": 0.01,
+   "t1": 11.2
+  },
+  {
+   "name": "pick-up",
+   "t0": 11.21,
+   "t1": 12.49
+  },
+  {
+   "name": "hoist",
+   "t0": 12.51,
+   "t1": 28.81
+  },
+  {
+   "name": "hold",
+   "t0": 28.84,
+   "t1": 30.22
+  },
+  {
+   "name": "hoist",
+   "t0": 30.23,
+   "t1": 30.93
+  },
+  {
+   "name": "hold",
+   "t0": 30.95,
+   "t1": 32.71
+  },
+  {
+   "name": "hoist",
+   "t0": 32.73,
+   "t1": 33.33
+  },
+  {
+   "name": "hold",
+   "t0": 33.35,
+   "t1": 36.51
+  },
+  {
+   "name": "hoist",
+   "t0": 36.54,
+   "t1": 50.25
+  },
+  {
+   "name": "hold",
+   "t0": 50.27,
+   "t1": 50.73
+  },
+  {
+   "name": "hoist",
+   "t0": 50.76,
+   "t1": 63.05
+  },
+  {
+   "name": "hold",
+   "t0": 63.07,
+   "t1": 65.39
+  },
+  {
+   "name": "hoist",
+   "t0": 65.42,
+   "t1": 68.28
+  },
+  {
+   "name": "hold",
+   "t0": 68.3,
+   "t1": 75.82
+  },
+  {
+   "name": "hoist",
+   "t0": 75.84,
+   "t1": 87.45
+  },
+  {
+   "name": "hold",
+   "t0": 87.48,
+   "t1": 89.26
+  },
+  {
+   "name": "hoist",
+   "t0": 89.28,
+   "t1": 93.16
+  },
+  {
+   "name": "set-down",
+   "t0": 93.18,
+   "t1": 94.5
+  },
+  {
+   "name": "idle",
+   "t0": 94.52,
+   "t1": 98.07
+  },
+  {
+   "name": "approach",
+   "t0": 98.09,
+   "t1": 99.14
+  },
+  {
+   "name": "pick-up",
+   "t0": 99.16,
+   "t1": 100.43
+  },
+  {
+   "name": "hoist",
+   "t0": 100.45,
+   "t1": 110.41
+  },
+  {
+   "name": "hold",
+   "t0": 110.43,
+   "t1": 115.6
+  },
+  {
+   "name": "hoist",
+   "t0": 115.62,
+   "t1": 116.66
+  },
+  {
+   "name": "hold",
+   "t0": 116.68,
+   "t1": 117.89
+  },
+  {
+   "name": "hoist",
+   "t0": 117.92,
+   "t1": 133.3
+  },
+  {
+   "name": "set-down",
+   "t0": 133.32,
+   "t1": 134.4
+  },
+  {
+   "name": "approach",
+   "t0": 134.41,
+   "t1": 134.75
+  },
+  {
+   "name": "idle",
+   "t0": 134.77,
+   "t1": 136.09
+  }
+ ],
+ "phaseTotals": {
+  "idle": 16.06,
+  "pick-up": 2.55,
+  "hoist": 88.33,
+  "hold": 24.76,
+  "set-down": 2.4,
+  "approach": 1.39
+ },
+ "safety": {
+  "warnEntries": 10,
+  "cutEntries": 1,
+  "warnS": 55.6,
+  "cutS": 6.2,
+  "tipWarnS": 0,
+  "minTipMargin": 64.3,
+  "modes": [
+   "ARMED"
+  ],
+  "refusals": 3,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.001,
+  "jogs": 30,
+  "jogsPerMin": 13.2,
+  "reversals": 2,
+  "reversalsPerMin": 0.9,
+  "meanRippleG": 0.6,
+  "swingStopRippleG": null,
+  "stops": [
+   {
+    "t": 27.99,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 28.19,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 28.84,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 30.82,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 30.95,
+    "axis": "boom",
+    "rippleG": 0.4,
+    "shaped": false
+   },
+   {
+    "t": 32.71,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 33.35,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 34.41,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 34.53,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 62.5,
+    "axis": "boom",
+    "rippleG": 0.9,
+    "shaped": false
+   },
+   {
+    "t": 63.07,
+    "axis": "boom",
+    "rippleG": 1.2,
+    "shaped": false
+   },
+   {
+    "t": 67.46,
+    "axis": "boom",
+    "rippleG": 0.7,
+    "shaped": false
+   },
+   {
+    "t": 68.1,
+    "axis": "boom",
+    "rippleG": 0.6,
+    "shaped": false
+   },
+   {
+    "t": 68.3,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 87.48,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 110.43,
+    "axis": "boom",
+    "rippleG": 1.0,
+    "shaped": false
+   },
+   {
+    "t": 116.22,
+    "axis": "boom",
+    "rippleG": 0.6,
+    "shaped": false
+   },
+   {
+    "t": 116.52,
+    "axis": "boom",
+    "rippleG": 0.5,
+    "shaped": false
+   },
+   {
+    "t": 116.68,
+    "axis": "boom",
+    "rippleG": 0.4,
+    "shaped": false
+   }
+  ]
+ },
+ "efficiency": {
+  "idleS": 40.3,
+  "idleFrac": 0.296
+ },
+ "dynamics": {
+  "peakAccel": 12.26,
+  "peakJerk": 1771.2,
+  "shocks": [
+   {
+    "t": 20.91,
+    "accel": 9.12,
+    "jerk": 988.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 28.34,
+    "accel": 8.27,
+    "jerk": 895.8,
+    "cause": "SLI cut"
+   },
+   {
+    "t": 29.19,
+    "accel": 8.85,
+    "jerk": 960.7,
+    "cause": "boom stop"
+   },
+   {
+    "t": 34.48,
+    "accel": 8.23,
+    "jerk": 908.3,
+    "cause": "boom stop"
+   },
+   {
+    "t": 35.96,
+    "accel": 8.84,
+    "jerk": 958.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 36.76,
+    "accel": 8.24,
+    "jerk": 883.3,
+    "cause": "boom start"
+   },
+   {
+    "t": 37.51,
+    "accel": 9.66,
+    "jerk": 1040.8,
+    "cause": "unexplained"
+   },
+   {
+    "t": 40.28,
+    "accel": 9.35,
+    "jerk": 916.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 41.34,
+    "accel": 10.69,
+    "jerk": 1113.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 60.02,
+    "accel": 9.95,
+    "jerk": 1069.3,
+    "cause": "unexplained"
+   },
+   {
+    "t": 60.74,
+    "accel": 8.87,
+    "jerk": 447.0,
+    "cause": "unexplained"
+   },
+   {
+    "t": 62.05,
+    "accel": 1.4,
+    "jerk": 175.3,
+    "cause": "unexplained"
+   },
+   {
+    "t": 64.34,
+    "accel": 11.54,
+    "jerk": 674.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 68.7,
+    "accel": 9.5,
+    "jerk": 1308.9,
+    "cause": "boom stop"
+   },
+   {
+    "t": 69.74,
+    "accel": 8.27,
+    "jerk": 901.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 70.88,
+    "accel": 9.57,
+    "jerk": 1044.4,
+    "cause": "unexplained"
+   },
+   {
+    "t": 71.5,
+    "accel": 8.25,
+    "jerk": 814.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 72.4,
+    "accel": 8.85,
+    "jerk": 969.0,
+    "cause": "unexplained"
+   },
+   {
+    "t": 73.78,
+    "accel": 8.26,
+    "jerk": 427.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 74.42,
+    "accel": 8.28,
+    "jerk": 904.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 75.53,
+    "accel": 1.16,
+    "jerk": 117.1,
+    "cause": "boom stop"
+   },
+   {
+    "t": 77.87,
+    "accel": 9.6,
+    "jerk": 1046.5,
+    "cause": "unexplained"
+   },
+   {
+    "t": 81.42,
+    "accel": 11.99,
+    "jerk": 1771.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 83.98,
+    "accel": 9.84,
+    "jerk": 976.8,
+    "cause": "unexplained"
+   },
+   {
+    "t": 93.18,
+    "accel": 12.11,
+    "jerk": 1323.0,
+    "cause": "unexplained"
+   },
+   {
+    "t": 94.87,
+    "accel": 9.62,
+    "jerk": 1022.7,
+    "cause": "boom stop"
+   },
+   {
+    "t": 99.66,
+    "accel": 1.13,
+    "jerk": 115.2,
+    "cause": "lift-off"
+   },
+   {
+    "t": 106.0,
+    "accel": 9.07,
+    "jerk": 981.2,
+    "cause": "unexplained"
+   },
+   {
+    "t": 106.84,
+    "accel": 10.15,
+    "jerk": 523.1,
+    "cause": "unexplained"
+   },
+   {
+    "t": 107.64,
+    "accel": 10.0,
+    "jerk": 960.7,
+    "cause": "unexplained"
+   },
+   {
+    "t": 108.89,
+    "accel": 9.41,
+    "jerk": 985.9,
+    "cause": "unexplained"
+   },
+   {
+    "t": 110.47,
+    "accel": 9.65,
+    "jerk": 1026.4,
+    "cause": "boom stop"
+   },
+   {
+    "t": 116.4,
+    "accel": 8.87,
+    "jerk": 902.6,
+    "cause": "boom start"
+   },
+   {
+    "t": 117.0,
+    "accel": 8.44,
+    "jerk": 901.7,
+    "cause": "boom stop"
+   },
+   {
+    "t": 120.47,
+    "accel": 9.2,
+    "jerk": 1033.4,
+    "cause": "unexplained"
+   },
+   {
+    "t": 135.38,
+    "accel": 1.85,
+    "jerk": 259.8,
+    "cause": "unexplained"
+   }
+  ]
+ },
+ "penalty": {
+  "points": 86.2,
+  "items": [
+   {
+    "what": "Entries into CUT",
+    "value": 1,
+    "points": 10.0
+   },
+   {
+    "what": "Entries into WARN",
+    "value": 10,
+    "points": 30.0
+   },
+   {
+    "what": "Seconds in CUT",
+    "value": 6.2,
+    "points": 12.4
+   },
+   {
+    "what": "Seconds in WARN",
+    "value": 55.6,
+    "points": 27.8
+   },
+   {
+    "what": "Motions refused by SLI",
+    "value": 3,
+    "points": 6.0
+   }
+  ]
+ },
+ "score": {
+  "total": 48.7,
+  "grade": "D",
+  "safety": 0.0,
+  "smoothness": 34.1,
+  "efficiency": 14.6,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 0.99,
+   "reversals": 0.91,
+   "idle": 0.51,
+   "jogRate": 0.7
+  }
+ },
+ "flags": [
+  {
+   "t": 20.91,
+   "level": "info",
+   "text": "Boom-tip shock 9.1 m/s\u00b2 (jerk 988 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 21.25,
+   "level": "warn",
+   "text": "SLI WARN for 8.7 s (peak 100 %)"
+  },
+  {
+   "t": 26.25,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 26.96,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 27.5,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 27.98,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 28.18,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 28.32,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 28.34,
+   "level": "info",
+   "text": "Boom-tip shock 8.3 m/s\u00b2 (jerk 896 m/s\u00b3): SLI cut"
+  },
+  {
+   "t": 29.19,
+   "level": "info",
+   "text": "Boom-tip shock 8.8 m/s\u00b2 (jerk 961 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 30.0,
+   "level": "warn",
+   "text": "SLI WARN for 7.0 s (peak 100 %)"
+  },
+  {
+   "t": 30.32,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 30.8,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 32.3,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 32.34,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 32.7,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 34.06,
+   "level": "warn",
+   "text": "Refused by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 34.4,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 34.48,
+   "level": "info",
+   "text": "Boom-tip shock 8.2 m/s\u00b2 (jerk 908 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 35.96,
+   "level": "info",
+   "text": "Boom-tip shock 8.8 m/s\u00b2 (jerk 959 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 36.76,
+   "level": "info",
+   "text": "Boom-tip shock 8.2 m/s\u00b2 (jerk 883 m/s\u00b3): boom start"
+  },
+  {
+   "t": 37.24,
+   "level": "warn",
+   "text": "SLI WARN for 1.1 s (peak 100 %)"
+  },
+  {
+   "t": 37.51,
+   "level": "info",
+   "text": "Boom-tip shock 9.7 m/s\u00b2 (jerk 1041 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 38.34,
+   "level": "warn",
+   "text": "SLI WARN for 4.3 s (peak 97 %)"
+  },
+  {
+   "t": 40.28,
+   "level": "info",
+   "text": "Boom-tip shock 9.3 m/s\u00b2 (jerk 916 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 41.34,
+   "level": "info",
+   "text": "Boom-tip shock 10.7 m/s\u00b2 (jerk 1114 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 59.51,
+   "level": "warn",
+   "text": "SLI WARN for 3.0 s (peak 95 %)"
+  },
+  {
+   "t": 60.02,
+   "level": "info",
+   "text": "Boom-tip shock 9.9 m/s\u00b2 (jerk 1069 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 60.74,
+   "level": "info",
+   "text": "Boom-tip shock 8.9 m/s\u00b2 (jerk 447 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 62.05,
+   "level": "info",
+   "text": "Boom-tip shock 1.4 m/s\u00b2 (jerk 175 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 62.48,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,FAULT"
+  },
+  {
+   "t": 62.59,
+   "level": "warn",
+   "text": "SLI WARN for 1.9 s (peak 97 %)"
+  },
+  {
+   "t": 64.34,
+   "level": "info",
+   "text": "Boom-tip shock 11.5 m/s\u00b2 (jerk 674 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 65.25,
+   "level": "warn",
+   "text": "SLI WARN for 5.6 s (peak 100 %)"
+  },
+  {
+   "t": 67.44,
+   "level": "warn",
+   "text": "Refused by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 68.08,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 68.7,
+   "level": "info",
+   "text": "Boom-tip shock 9.5 m/s\u00b2 (jerk 1309 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 69.74,
+   "level": "info",
+   "text": "Boom-tip shock 8.3 m/s\u00b2 (jerk 902 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 70.88,
+   "level": "info",
+   "text": "Boom-tip shock 9.6 m/s\u00b2 (jerk 1044 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 70.9,
+   "level": "crit",
+   "text": "SLI CUT for 6.2 s (peak 100 %)"
+  },
+  {
+   "t": 71.5,
+   "level": "info",
+   "text": "Boom-tip shock 8.2 m/s\u00b2 (jerk 814 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 72.4,
+   "level": "info",
+   "text": "Boom-tip shock 8.8 m/s\u00b2 (jerk 969 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 73.78,
+   "level": "info",
+   "text": "Boom-tip shock 8.3 m/s\u00b2 (jerk 428 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 74.42,
+   "level": "info",
+   "text": "Boom-tip shock 8.3 m/s\u00b2 (jerk 905 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 74.88,
+   "level": "warn",
+   "text": "Refused by SLI: A2,D1,CUT"
+  },
+  {
+   "t": 75.53,
+   "level": "info",
+   "text": "Boom-tip shock 1.2 m/s\u00b2 (jerk 117 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 77.12,
+   "level": "warn",
+   "text": "SLI WARN for 2.1 s (peak 98 %)"
+  },
+  {
+   "t": 77.87,
+   "level": "info",
+   "text": "Boom-tip shock 9.6 m/s\u00b2 (jerk 1046 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 79.98,
+   "level": "warn",
+   "text": "SLI WARN for 3.3 s (peak 95 %)"
+  },
+  {
+   "t": 81.42,
+   "level": "info",
+   "text": "Boom-tip shock 12.0 m/s\u00b2 (jerk 1771 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 83.98,
+   "level": "info",
+   "text": "Boom-tip shock 9.8 m/s\u00b2 (jerk 977 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 93.18,
+   "level": "info",
+   "text": "Boom-tip shock 12.1 m/s\u00b2 (jerk 1323 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 94.87,
+   "level": "info",
+   "text": "Boom-tip shock 9.6 m/s\u00b2 (jerk 1023 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 99.66,
+   "level": "info",
+   "text": "Boom-tip shock 1.1 m/s\u00b2 (jerk 115 m/s\u00b3): lift-off"
+  },
+  {
+   "t": 105.86,
+   "level": "warn",
+   "text": "SLI WARN for 18.5 s (peak 100 %)"
+  },
+  {
+   "t": 106.0,
+   "level": "info",
+   "text": "Boom-tip shock 9.1 m/s\u00b2 (jerk 981 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 106.84,
+   "level": "info",
+   "text": "Boom-tip shock 10.2 m/s\u00b2 (jerk 523 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 107.64,
+   "level": "info",
+   "text": "Boom-tip shock 10.0 m/s\u00b2 (jerk 961 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 108.89,
+   "level": "info",
+   "text": "Boom-tip shock 9.4 m/s\u00b2 (jerk 986 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 109.08,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 110.02,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 110.47,
+   "level": "info",
+   "text": "Boom-tip shock 9.7 m/s\u00b2 (jerk 1026 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 116.2,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 116.4,
+   "level": "info",
+   "text": "Boom-tip shock 8.9 m/s\u00b2 (jerk 903 m/s\u00b3): boom start"
+  },
+  {
+   "t": 116.5,
+   "level": "crit",
+   "text": "Motion cut by SLI: A2,D1,LIMIT"
+  },
+  {
+   "t": 117.0,
+   "level": "info",
+   "text": "Boom-tip shock 8.4 m/s\u00b2 (jerk 902 m/s\u00b3): boom stop"
+  },
+  {
+   "t": 120.47,
+   "level": "info",
+   "text": "Boom-tip shock 9.2 m/s\u00b2 (jerk 1033 m/s\u00b3): unexplained"
+  },
+  {
+   "t": 135.38,
+   "level": "info",
+   "text": "Boom-tip shock 1.9 m/s\u00b2 (jerk 260 m/s\u00b3): unexplained"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": [
+  {
+   "t": 5.278,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 370336,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 5.798,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 370856,
+   "text": "OK,19.8"
+  },
+  {
+   "t": 13.796,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 378856,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 13.914,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 378976,
+   "text": "OK,80.3"
+  },
+  {
+   "t": 21.233,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 386296,
+   "text": "WARN,90.0"
+  },
+  {
+   "t": 26.25,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 26.261,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 391316,
+   "text": "A2,D1"
+  },
+  {
+   "t": 26.96,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 26.962,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 392016,
+   "text": "A2,D1"
+  },
+  {
+   "t": 27.5,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 27.497,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 392556,
+   "text": "A2,D1"
+  },
+  {
+   "t": 27.98,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 27.976,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 393036,
+   "text": "A2,D1"
+  },
+  {
+   "t": 28.18,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 28.177,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 393236,
+   "text": "A2,D1"
+  },
+  {
+   "t": 28.32,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 28.317,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 393376,
+   "text": "A2,D1"
+  },
+  {
+   "t": 29.959,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 395016,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 29.979,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 395036,
+   "text": "WARN,99.6"
+  },
+  {
+   "t": 30.32,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 30.317,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 395376,
+   "text": "A2,D1"
+  },
+  {
+   "t": 30.8,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 30.802,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 395856,
+   "text": "A2,D1"
+  },
+  {
+   "t": 32.3,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 32.302,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 397356,
+   "text": "A2,D1"
+  },
+  {
+   "t": 32.34,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 32.338,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 397396,
+   "text": "A2,D1"
+  },
+  {
+   "t": 32.7,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 32.699,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 397756,
+   "text": "A2,D1"
+  },
+  {
+   "t": 34.06,
+   "kind": "refused",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 34.4,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 34.4,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 399456,
+   "text": "A2,D1"
+  },
+  {
+   "t": 36.979,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 402036,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 37.219,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 402276,
+   "text": "WARN,99.5"
+  },
+  {
+   "t": 38.297,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 403356,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 38.318,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 403376,
+   "text": "WARN,97.0"
+  },
+  {
+   "t": 42.635,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 407696,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 42.879,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 407936,
+   "text": "OK,89.6"
+  },
+  {
+   "t": 59.499,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 424556,
+   "text": "WARN,90.0"
+  },
+  {
+   "t": 62.48,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 427536,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 62.48,
+   "kind": "cut",
+   "text": "A2,D1,FAULT"
+  },
+  {
+   "t": 62.483,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 427536,
+   "text": "A2,D1"
+  },
+  {
+   "t": 62.58,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 427636,
+   "text": "WARN,95.4"
+  },
+  {
+   "t": 64.518,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 429576,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 65.24,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 430296,
+   "text": "WARN,96.8"
+  },
+  {
+   "t": 67.44,
+   "kind": "refused",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 68.08,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 68.082,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 433136,
+   "text": "A2,D1"
+  },
+  {
+   "t": 70.88,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 435936,
+   "text": "CUT,100.0"
+  },
+  {
+   "t": 74.88,
+   "kind": "refused",
+   "text": "A2,D1,CUT"
+  },
+  {
+   "t": 77.1,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 442156,
+   "text": "WARN,98.0"
+  },
+  {
+   "t": 79.24,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 444296,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 79.958,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 445016,
+   "text": "WARN,94.8"
+  },
+  {
+   "t": 83.26,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 448316,
+   "text": "OK,88.0"
+  },
+  {
+   "t": 84.955,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 450016,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 85.3,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 450356,
+   "text": "OK,85.1"
+  },
+  {
+   "t": 87.299,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 452356,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 87.821,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 452876,
+   "text": "OK,82.5"
+  },
+  {
+   "t": 92.816,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 457876,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 92.84,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 457896,
+   "text": "OK,78.4"
+  },
+  {
+   "t": 105.836,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 470896,
+   "text": "WARN,90.0"
+  },
+  {
+   "t": 109.08,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 109.084,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 474136,
+   "text": "A2,D1"
+  },
+  {
+   "t": 110.02,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 110.024,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 475076,
+   "text": "A2,D1"
+  },
+  {
+   "t": 116.2,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 116.204,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 481256,
+   "text": "A2,D1"
+  },
+  {
+   "t": 116.5,
+   "kind": "cut",
+   "text": "A2,D1,LIMIT"
+  },
+  {
+   "t": 116.504,
+   "kind": "ev",
+   "ev": "CUT",
+   "fwMs": 481556,
+   "text": "A2,D1"
+  },
+  {
+   "t": 124.315,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 489376,
+   "text": "OK,88.0"
+  },
+  {
+   "t": 132.177,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 497236,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 132.197,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 497256,
+   "text": "OK,78.7"
+  },
+  {
+   "t": 133.199,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 498256,
+   "text": "FAULT,0.0"
+  },
+  {
+   "t": 133.22,
+   "kind": "ev",
+   "ev": "SLI",
+   "fwMs": 498276,
+   "text": "OK,74.1"
+  }
+ ]
+}

@@ -205,7 +205,7 @@ Students must update this section every week.
 | Week 13 | Oct 2026     | Review; safety branch set aside; 34-minute logged run; new T-nut lift joint; sensor problems analysed | 	Implement PID-based anti-sway control; begin tipping-prediction groundwork                           | ESP32 reset on every connect, tare lost, telescope reset to 0, swing read 10.9° for 90° | [f72da55](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/f72da55) |
 | Week 14 | Oct 2026     | Firmware v2: 6 FreeRTOS tasks, software I2C on all buses, calibration in flash, dead-man motion; sensor hardening | 	Full system testing, bug fixes, results compilation, documentation                           | MPU6050 noise with the 12 V supply on | [e21fc42](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/e21fc42) |
 | Week 15 | Oct 2026     | SLI with 2-D load chart, selective and predictive cut, modes and load-chart tab; ranges, rope geometry and lift capacity measured | Research paper writing                          | Winch spun while flashing (sleep pin); turntable plate tips under heavy load | [a0afede](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/a0afede) |
-| Week 16 | Nov 2026     | Winch and telemetry refined; swing ZV shaper, tipping margin and lift recorder; Review 2 on 5 Nov ([feedback](docs/review2_evaluation_feedback.pdf)) | Crane validation tests; dashboard ergonomics and aesthetics (Review 2 feedback) | MPU noise: proto board rebuilt with JST connectors, π filter (15 Ω, 10 µF, 100 nF) and an inductor tried; still being resolved | [4a1f9b0](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/4a1f9b0) |
+| Week 16 | Nov 2026     | Winch and telemetry refined; swing ZV shaper, tipping margin and lift recorder; Review 2 on 5 Nov ([feedback](docs/reviews/review2_evaluation_feedback.pdf)) | Crane validation tests; dashboard ergonomics and aesthetics (Review 2 feedback) | MPU noise: proto board rebuilt with JST connectors, π filter (15 Ω, 10 µF, 100 nF) and an inductor tried; still being resolved | [4a1f9b0](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/4a1f9b0) |
 ---
 
 ## Design Files
@@ -265,8 +265,9 @@ advanced_sli_BE_Project_2026_2027/
 │   ├── project_status_report.md
 │   ├── software_design_plan.md
 │   ├── sensor_issues_2026-10-10.md
-│   ├── review1_post_proposal_feedback.pdf
-│   └── review2_evaluation_feedback.pdf
+│   └── reviews/           (college review sheets + Review 2 geotag photos)
+│
+├── data/                  (paper test recordings E1-E11, manifest.csv)
 │
 ├── hardware/
 │   ├── connections.md
@@ -289,11 +290,14 @@ advanced_sli_BE_Project_2026_2027/
 │   ├── circuit_diagram.png
 │   ├── flowchart.png
 │   ├── crane_*.webp
-│   ├── dashboard_*.jpg
-│   └── review2_geotag_*.jpg
+│   └── dashboard_*.jpg
 │
-└── reference/
-    └── reference papers/
+├── reference/
+│   └── reference papers/  (list of papers; PDFs not redistributed)
+│
+├── LICENSE                (MIT: firmware + software)
+├── LICENSE-HARDWARE       (CERN-OHL-P v2: hardware/)
+└── LICENSE-DOCS-DATA      (CC BY 4.0: docs, images, data)
 ````
 
 ---
@@ -367,10 +371,10 @@ Open the dashboard at `http://localhost:5173` and connect to the ESP32's COM por
 
 **Review 2 geotagged photos (5 Nov 2026)**
 
-![Bench setup](images/review2_geotag_bench_setup.jpg)
-![Demonstration to the reviewer](images/review2_geotag_demo_to_reviewer.jpg)
-![Setup with dashboard](images/review2_geotag_setup_with_dashboard.jpg)
-![Team](images/review2_geotag_team.jpg)
+![Bench setup](docs/reviews/review2_geotag_bench_setup.jpg)
+![Demonstration to the reviewer](docs/reviews/review2_geotag_demo_to_reviewer.jpg)
+![Setup with dashboard](docs/reviews/review2_geotag_setup_with_dashboard.jpg)
+![Team](docs/reviews/review2_geotag_team.jpg)
 
 Video Link:
 

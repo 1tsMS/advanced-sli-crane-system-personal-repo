@@ -24,7 +24,7 @@
 //    SLI CUT P|R|S   → Cut mode: predictive (default) / reactive / speed-aware (test E5)
 //    DRV IDLE 1|0    → Mega switches idle A4988 drivers off (1, default) or keeps them on (0)
 //    RST             → Clear a latched E-stop
-//    SHP 1 [L<mm>]   → Swing input shaping on (L = pendulum length override, 0/omitted = from hook drop)
+//    SHP 1 [L<mm>]   → Swing input shaping on (L = measured pendulum length; kept as an offset below the hook, omitted = keep the last)
 //    SHP 0           → Swing input shaping off
 // ============================================================
 #ifndef GCODE_PARSER_H
@@ -86,7 +86,7 @@ struct ParsedCommand {
     uint8_t      cutMode;     // CMD_SLI: SliCutMode (0 P, 1 R, 2 S)
     bool         drvIdle;     // CMD_DRIVER: release idle drivers
     bool         shapeOn;     // CMD_SHAPE
-    float        shapeLenMm;  // CMD_SHAPE: pendulum length override, 0 = from hook drop
+    float        shapeLenMm;  // CMD_SHAPE: measured pendulum length, 0 = keep the last calibration
 };
 
 class GCodeParser {

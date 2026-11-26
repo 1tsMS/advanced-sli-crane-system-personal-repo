@@ -1,0 +1,134 @@
+{
+ "ok": true,
+ "id": "lift_20261116_162126",
+ "name": "idle_smps_on",
+ "operator": "MS",
+ "note": "",
+ "startedAt": "2026-11-16T16:21:26",
+ "tipWarnPct": 30.0,
+ "durationS": 68.96,
+ "samples": 3449,
+ "rateHz": 50.0,
+ "load": {
+  "liftedKg": 0.233,
+  "peakKg": 0.233,
+  "ratedKg": 0.949,
+  "meanPct": 24.5,
+  "peakPct": 24.6
+ },
+ "pickups": [
+  {
+   "t": 0.01,
+   "staticKg": 0.233,
+   "peakKg": 0.233,
+   "daf": 1.0,
+   "snatch": false,
+   "heldS": 69.0
+  }
+ ],
+ "phases": [
+  {
+   "name": "pick-up",
+   "t0": 0.01,
+   "t1": 1.01
+  },
+  {
+   "name": "hold",
+   "t0": 1.03,
+   "t1": 68.97
+  }
+ ],
+ "phaseTotals": {
+  "pick-up": 1.0,
+  "hold": 67.94
+ },
+ "safety": {
+  "warnEntries": 0,
+  "cutEntries": 0,
+  "warnS": 0,
+  "cutS": 0,
+  "tipWarnS": 0,
+  "minTipMargin": null,
+  "modes": [
+   "OFF"
+  ],
+  "refusals": 0,
+  "estops": 0
+ },
+ "smoothness": {
+  "dafMax": 1.0,
+  "jogs": 0,
+  "jogsPerMin": 0.0,
+  "reversals": 0,
+  "reversalsPerMin": 0.0,
+  "meanRippleG": 0.0,
+  "swingStopRippleG": null,
+  "stops": []
+ },
+ "efficiency": {
+  "idleS": 69.0,
+  "idleFrac": 1.0
+ },
+ "dynamics": {
+  "peakAccel": 0.16,
+  "peakJerk": 13.9,
+  "shocks": []
+ },
+ "penalty": {
+  "points": 10.0,
+  "items": [
+   {
+    "what": "SLI not armed",
+    "value": 1,
+    "points": 10.0
+   }
+  ]
+ },
+ "score": {
+  "total": 77.0,
+  "grade": "B",
+  "safety": 32.0,
+  "smoothness": 35.0,
+  "efficiency": 10.0,
+  "max": {
+   "safety": 40,
+   "smoothness": 35,
+   "efficiency": 25
+  },
+  "parts": {
+   "daf": 1.0,
+   "ripple": 1.0,
+   "reversals": 1.0,
+   "idle": 0.0,
+   "jogRate": 1.0
+  }
+ },
+ "flags": [
+  {
+   "t": 0.0,
+   "level": "warn",
+   "text": "SLI mode during lift: OFF"
+  }
+ ],
+ "settings": {
+  "loadedMinKg": 0.05,
+  "loadedFrac": 0.3,
+  "snatchDaf": 1.3,
+  "rippleWindowS": 2.0,
+  "shockAccel": 1.0,
+  "shockGapS": 0.5,
+  "pen": {
+   "cutEvent": 10.0,
+   "warnEvent": 3.0,
+   "cutPerS": 2.0,
+   "warnPerS": 0.5,
+   "snatch": 5.0,
+   "tipWarnPerS": 2.0,
+   "refusal": 2.0,
+   "estop": 3.0,
+   "sliNotArmed": 10.0
+  },
+  "safetyZeroAt": 50.0
+ },
+ "events": []
+}

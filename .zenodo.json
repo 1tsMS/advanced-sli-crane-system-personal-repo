@@ -1,0 +1,35 @@
+{
+  "title": "OpenASLI Crane: an open-source instrumented telescopic crane testbed for load-safety and anti-sway experiments",
+  "upload_type": "software",
+  "description": "Design files, firmware, software and test recordings of the OpenASLI Crane, a 3D-printed bench model of a truck-mounted telescopic crane with a safe load indicator (ESP32) and a swing input shaper (Arduino Mega). Hardware: CERN-OHL-P v2. Firmware and software: MIT. Documentation and data: CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Chogle, Mohammed Salah",
+      "affiliation": "Vivekanand Education Society's Institute of Technology, Mumbai",
+      "orcid": "0009-0006-9579-7658"
+    },
+    {
+      "name": "Kalsekar, Ali",
+      "affiliation": "Vivekanand Education Society's Institute of Technology, Mumbai",
+      "orcid": "0009-0008-4891-7404"
+    },
+    {
+      "name": "Kadam, Aayush",
+      "affiliation": "Vivekanand Education Society's Institute of Technology, Mumbai"
+    },
+    {
+      "name": "Narayanan, Gopalkrishnan",
+      "affiliation": "Vivekanand Education Society's Institute of Technology, Mumbai"
+    }
+  ],
+  "license": "cern-ohl-p-2.0",
+  "keywords": [
+    "load moment limiter",
+    "safe load indicator",
+    "open hardware",
+    "input shaping",
+    "crane",
+    "3D printing"
+  ],
+  "access_right": "open"
+}

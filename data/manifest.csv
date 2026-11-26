@@ -1,0 +1,77 @@
+folder,file,name_in_recorder,test,used_in
+E1_imu_noise,lift_20261109_205314,E1-off-1-coinbox,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_205503,E1-off-1,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_205718,E1-idle-1,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_205931,E1-idle-2,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_210322,E1-hold-1,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_210559,E1-hold-2,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_210831,E1-hold-3,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_211328,E1-idle-move-1,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_211650,E1-idle-move-2,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_211820,E1-idle-move-3,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_212035,E1-idle-move-4,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_212227,E1-idle-move-5,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_212525,E1-hold-move-1,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_212652,E1-hold-move-2,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261109_212812,E1-hold-move-3,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261110_111728,E1-idle-3,IMU noise before the board rebuild (9-10 Nov),"P1 Sec. Motor Noise, P2 Problems fixed"
+E1_imu_noise,lift_20261117_162856,E1-after-idle-1,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_163153,E1-after-hold-1,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_163634,E1-after-idle-2,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_163951,E1-after-hold-2,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_164231,E1-after-idle-3,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_164606,E1-after-hold-3,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_165210,E1-after-idle-move-1,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_165352,E1-after-hold-move-1,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_165629,E1-after-idle-move-2,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261117_165836,E1-after-hold-move-2,IMU noise after the board rebuild (17 Nov); 163153 is P1 Fig. 6,"P1 Fig. 6, P1/P2 motor noise"
+E1_imu_noise,lift_20261116_162021,idle_smps_off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261116_162126,idle_smps_on,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261116_162440,moving_smps_on,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_094201,idle_smps_off_2,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_094427,idle_smps_off_3,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_094656,idle_smps_on_2,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_094939,idle_smps_on_3,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_101001,EMI main fw: off-on-move-off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_104140,EMI 9 Nov fw: off-on-move-off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_113519,EMI idle off-on (11:35),EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_114338,EMI Mega TX off: off-on-move-off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_115220,EMI charger out: off-on-move-off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_130723,EMI -V earthed: off-on-move-off (box),EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_133007,EMI -V earthed rerun (no box),EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E1_imu_noise,lift_20261117_134144,EMI terminals tightened: off-on-move-off,EMI root-cause takes (16-17 Nov),P1/P2 earthing and capacitor text
+E2_boom_angle,lift_20261118_102221,E2-run-1,"Boom angle vs smartphone inclinometer, two runs","P1 Table V, P2 Fig. e2a"
+E2_boom_angle,lift_20261118_102910,E2-run-2,"Boom angle vs smartphone inclinometer, two runs","P1 Table V, P2 Fig. e2a"
+E3_load_accuracy,lift_20261118_142510,E3-200g,"Five unseen masses, static holds 4-42 deg","P1 Fig. 3 + Table IV, P2 Fig. e3"
+E3_load_accuracy,lift_20261118_143158,E3-350g,"Five unseen masses, static holds 4-42 deg","P1 Fig. 3 + Table IV, P2 Fig. e3"
+E3_load_accuracy,lift_20261118_144318,E3-545g,"Five unseen masses, static holds 4-42 deg","P1 Fig. 3 + Table IV, P2 Fig. e3"
+E3_load_accuracy,lift_20261118_144929,E3-750g,"Five unseen masses, static holds 4-42 deg","P1 Fig. 3 + Table IV, P2 Fig. e3"
+E3_load_accuracy,lift_20261118_145809,E3-850g,"Five unseen masses, static holds 4-42 deg","P1 Fig. 3 + Table IV, P2 Fig. e3"
+E3_load_accuracy,lift_20261109_163626,Old top: coin box 1.07 kg,"Rope friction (old top), raw tilt, CAL9 correction (9 Nov)",P2 Problems fixed (rope friction)
+E3_load_accuracy,lift_20261109_175147,New top: raw load vs angle,"Rope friction (old top), raw tilt, CAL9 correction (9 Nov)",P2 Problems fixed (rope friction)
+E3_load_accuracy,lift_20261109_184512,New top: CAL9 angle-corrected,"Rope friction (old top), raw tilt, CAL9 correction (9 Nov)",P2 Problems fixed (rope friction)
+E5_cut_rules,lift_20261119_145340,E5-R-med2,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_144151,E5-P-med2,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_144453,E5-SA-med2,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_145752,E5-R-Fast1,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_150009,E5-P-Fast1,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_150309,E5-SA-Fast1,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_151649,E5-P-Fast2,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_152103,E5-P-Med3,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_153119,E5-R-Med3,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_153437,E5-SA-Med3,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_153851,E5-SA-Fast3,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E5_cut_rules,lift_20261119_155138,E5-R-Fast3,"Cut rules R/P/S, armed, medium and fast, retracted and extended; also E4 states and E6 faults","P1 Tables III, Figs. 4-5, States, Faults"
+E10_sway,lift_20261120_162126,Swing-shaper_off,"Swing stop sway, shaper off / ZVD on (videos on Zenodo)",P2 Fig. sway
+E10_sway,lift_20261120_162334,Swing-shaper_on,"Swing stop sway, shaper off / ZVD on (videos on Zenodo)",P2 Fig. sway
+E11_testbed,lift_20261119_164258,E11-boom-repeat,Boom repeatability (phone reference),P2 Fig. e2b
+E11_testbed,lift_20261120_122125,E11-ext-repeat,Telescope repeatability to the 40 mm mark,P2 Telescope
+E11_testbed,lift_20261120_122745,E11-backlash-boom,Boom backlash v1-v3,P2 Boom angle
+E11_testbed,lift_20261120_123541,E11-backlash-boom-v2,Boom backlash v1-v3,P2 Boom angle
+E11_testbed,lift_20261120_124147,E11-backlash-boom-v3,Boom backlash v1-v3,P2 Boom angle
+E11_testbed,lift_20261120_131324,E11-backlash-Telescope,Telescope backlash,P2 Telescope
+E11_testbed,lift_20261120_131652,E11-backlash-Telescope-1s,Telescope backlash,P2 Telescope
+E11_testbed,lift_20261120_131955,E11-backlash-Telescope-UpUp-DownDown,Telescope backlash,P2 Telescope
+E11_testbed,lift_20261120_132401,E11-backlash-Telescope-UpUp-DownDown-35mm,Telescope backlash,P2 Telescope
+E11_testbed,lift_20261120_165019,E-11-max,"Max lift per extension, pass 1 (valid) and pass 2; also the outrigger analysis","P2 Table lift, Fig. fsr"
+E11_testbed,lift_20261120_164212,,"Max lift per extension, pass 1 (valid) and pass 2; also the outrigger analysis","P2 Table lift, Fig. fsr"
