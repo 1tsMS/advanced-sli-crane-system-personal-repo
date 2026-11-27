@@ -21,8 +21,7 @@ This is ZVD on the **default** pendulum length (period 13.5 % short) against **n
 | `pilot_8429.py` | Reference: the pilot-clip analysis as one script |
 | `scratch/` | The working scratchpad copied as-is: the scripts and outputs that produced the numbers |
 
-The videos are not copied (100 MB+). They are in `C:\Users\Mohammed Salah\Downloads\`:
-`IMG_8429.MOV` (pilot), `IMG_8433.MOV` (off), `IMG_8434.MOV` (on).
+The videos are not in this repo (100 MB+) and go in a separate Zenodo record. In the scripts and notes below, `IMG_8429` = `e10_slowmo_trial.MOV` (pilot), `IMG_8433` = `e10_sway_shaper_off_lift_20261120_162126.MOV` (off) and `IMG_8434` = `e10_sway_shaper_on_lift_20261120_162334.MOV` (on).
 
 ## Firmware under test
 

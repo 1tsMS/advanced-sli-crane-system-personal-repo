@@ -34,8 +34,17 @@ HOOK_ROI = (600, 1020, 900, 1600)           # y0, y1, x0, x1 in the 1080p frame
 TIP_ROI = (0, 500, 400, 1700)
 
 
+ZENODO_NAMES = {  # camera name -> name in the Zenodo video record
+    'IMG_8433': 'e10_sway_shaper_off_lift_20261120_162126',
+    'IMG_8434': 'e10_sway_shaper_on_lift_20261120_162334',
+}
+
+
 def video_path(folder, clip):
-    return os.path.join(folder, clip + '.MOV')
+    path = os.path.join(folder, clip + '.MOV')
+    if not os.path.exists(path) and clip in ZENODO_NAMES:
+        path = os.path.join(folder, ZENODO_NAMES[clip] + '.MOV')
+    return path
 
 
 def tip_template(folder):
@@ -146,7 +155,7 @@ def track_window(folder, clip, tmpl, t0, t1):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--videos', default=r'C:\Users\Mohammed Salah\Downloads')
+    ap.add_argument('--videos', default='.')
     folder = ap.parse_args().videos
     tmpl = tip_template(folder)
     trials, staircase = [], None
