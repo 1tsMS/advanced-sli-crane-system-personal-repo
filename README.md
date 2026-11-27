@@ -212,7 +212,7 @@ Students must update this section every week.
 
 | File Type       | File Name / Link | Description |
 | --------------- | ---------------- | ----------- |
-| CAD Model       | [hardware/cad_model/V1](hardware/cad_model/V1) | STL, 3MF and DXF files of the crane parts |
+| CAD Model       | [hardware/cad_model](hardware/cad_model) | Full assembly (`OpenSLI.f3d`, `OpenSLI.step`), every printed part as STL, and the top and bottom turntable discs as DXF |
 | Circuit Diagram | [images/circuit_diagram.png](images/circuit_diagram.png), [hardware/connections.md](hardware/connections.md) | ESP32, Mega and sensor connections with GPIO numbers |
 | PCB Design      | — | Prototype (perf) board, no PCB file |
 | Flowchart       | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
@@ -247,7 +247,7 @@ Students must update this section every week.
 
 ### Hardware Implementation
 
-The swing axis is a NEMA17 with a 20:1 cycloidal reducer, on a turntable plate resting on four pillar bearings. The boom is raised by a self-locking leadscrew with a T-nut joint, and a second leadscrew moves the telescope (19.048 mm per motor turn, 22.4–67.4 mm). The N20 winch is fixed on the boom; the rope runs along the telescope and over the 5 kg load cell at the boom tip. The AS5600 encoders sit on the stepper motors, each on its own I2C bus, and the MPU6050 has a fourth bus, all with 4.7 kΩ pull-ups. Four FSRs under the outrigger pads use the ESP32's ADC1. The Mega drives the three steppers through A4988 drivers on a RAMPS 1.4; the ESP32 drives the winch through a DRV8833 whose sleep pin is on GPIO4. A 12 V supply powers the motors and the ESP32 is powered over USB. The electronics were rebuilt on a proto board with JST connectors, with a π filter on the IMU supply.
+The swing axis is a NEMA17 with a 20:1 cycloidal reducer, on a turntable resting on four pillar bearings. The turntable is two 4 mm laser-cut acrylic discs: the top one has 3.5 mm holes for the M3 screws, the bottom one 5.5 mm holes so the screw heads sit inside it and the underside stays flat for the bearings (it can also be printed from `swing_disk.stl`). The boom is raised by a self-locking leadscrew with a T-nut joint, and a second leadscrew moves the telescope (19.048 mm per motor turn, 22.4–67.4 mm). The N20 winch is fixed on the boom; the rope runs along the telescope and over the 5 kg load cell at the boom tip. The AS5600 encoders sit on the stepper motors, each on its own I2C bus, and the MPU6050 has a fourth bus, all with 4.7 kΩ pull-ups. Four FSRs under the outrigger pads use the ESP32's ADC1. The Mega drives the three steppers through A4988 drivers on a RAMPS 1.4; the ESP32 drives the winch through a DRV8833 whose sleep pin is on GPIO4. A 12 V supply powers the motors and the ESP32 is powered over USB. The electronics were rebuilt on a proto board with JST connectors, with a π filter on the IMU supply.
 
 ### Software Implementation
 
@@ -258,7 +258,7 @@ The ESP32 firmware (`software/firmware/esp32_mainv2`) runs six FreeRTOS tasks: s
 ## Code Structure
 
 ````text
-advanced_sli_BE_Project_2026_2027/
+advanced-sli-crane-system-personal-repo/
 │
 ├── README.md
 ├── docs/
@@ -272,7 +272,7 @@ advanced_sli_BE_Project_2026_2027/
 ├── hardware/
 │   ├── connections.md
 │   ├── hardware.md
-│   └── cad_model/V1/
+│   └── cad_model/         (OpenSLI.f3d, OpenSLI.step, part STLs, disc DXFs)
 │
 ├── software/
 │   ├── firmware/
@@ -307,7 +307,7 @@ advanced_sli_BE_Project_2026_2027/
 ### Step 1: Clone the Repository
 
 ````bash
-git clone https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027.git
+git clone https://github.com/1tsMS/advanced-sli-crane-system-personal-repo.git
 ````
 
 ### Step 2: Install Dependencies
