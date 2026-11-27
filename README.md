@@ -218,6 +218,8 @@ Students must update this section every week.
 | Flowchart       | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
 | Simulation File |                  |             |
 
+**Photos and videos.** Build and test photos are in [images/photos](images/photos). Short videos are in [images/videos](images/videos): boom lift, swing and outrigger force demos, the boom angle checked against a phone inclinometer (E2), and the telescope checked against a tape measure (E11). The long raw videos (the E10 sway runs with the shaper off and on, which match recordings `lift_20261120_162126` and `lift_20261120_162334`, the slow-motion trial, the full angle comparison and the first model test) are too large for GitHub and go in a separate Zenodo record (link to be added).
+
 ---
 
 ## Circuit Diagram
