@@ -35,9 +35,9 @@
 
 Small truck-mounted pick-and-carry cranes usually work without a safe load indicator, so the operator judges the load and stability from experience alone. This project builds **Advanced SLI**, a safe load indicator for a scale-model truck-mounted crane with swing, boom-lift, telescopic and winch axes. It measures the hook load, boom angle and telescope extension, compares the load with a rated-capacity chart in real time, and stops only the motions that would make the lift unsafe, using hobby-grade parts and one embedded controller.
 
-An ESP32 running FreeRTOS reads three AS5600 encoders on the stepper motors, an MPU6050 IMU and a 5 kg load cell with an HX711 at the boom tip, four force sensors under the outrigger pads and the N20 winch encoder. An Arduino Mega 2560 with a RAMPS 1.4 shield drives the three steppers. Every 20 ms the firmware looks up the rated load in an editable 2-D load chart (boom angle × extension, bilinear, up to four swing zones), works out the load percentage and sets the state to OK, WARN or CUT with a 2 % hysteresis. In the default ARMED mode each axis direction is checked one step ahead. Only directions that would reach the cut level without lowering the load percentage are blocked, so moves that reduce the load moment stay available. A missing chart, a failed sensor or an impossible load puts the system in FAULT, where only boom up, retract and rope pay-out are allowed. A latched emergency stop and a 400 ms dead-man stop work in every mode, without the PC. A FastAPI backend and a React dashboard show live values, edit and upload the chart, run calibrations and log sessions. A zero-vibration input shaper on the swing axis and an outrigger-based tipping margin were added as first advanced features.
+An ESP32 running FreeRTOS reads three AS5600 encoders on the stepper motors, an MPU6050 IMU and a 5 kg load cell with an HX711 at the boom tip, four force sensors under the outrigger pads and the N20 winch encoder. An Arduino Mega 2560 with a RAMPS 1.4 shield drives the three steppers. Every 20 ms the firmware looks up the rated load in an editable 2-D load chart (boom angle × extension, bilinear, up to four swing zones), works out the load percentage and sets the state to OK, WARN or CUT with a 2 % hysteresis. In the default ARMED mode each axis direction is checked one step ahead. Only directions that would reach the cut level without lowering the load percentage are blocked, so moves that reduce the load moment stay available. A missing chart, a failed sensor or an impossible load puts the system in FAULT, where only boom up, retract and rope pay-out are allowed. A latched emergency stop and a 400 ms dead-man stop work in every mode, without the PC. A FastAPI backend and a React dashboard show live values, edit and upload the chart, run calibrations and log sessions. A zero-vibration-and-derivative (ZVD) input shaper on the swing axis and an outrigger-based tipping margin were added as first advanced features.
 
-On the crane, the motor-limited lifting capacity was measured (about 0.6 kg at full extension and 0.75–0.95 kg retracted) and used to build the first load chart. The SLI acceptance tests on the crane are not finished yet. The load is not yet corrected for the rope angle, the boom angle comes from the IMU, and there is no hardware emergency stop or limit switch. The system is an uncertified scale-model demonstrator, not a device for a real crane.
+The crane lifts up to 1.75 kg with the telescope retracted and 1.35 kg at 50 mm, limited by the boom motor. The tests and their recordings are summarised under [Testing and Results](#testing-and-results) and in [data/](data). The load is corrected for the tilt of the load cell but not for rope swing, the boom angle comes from the IMU, and there is no hardware emergency stop or limit switch. The system is an uncertified scale-model demonstrator, not a device for a real crane.
 
 ---
 
@@ -61,7 +61,7 @@ On the crane, the motor-limited lifting capacity was measured (about 0.6 kg at f
 - ESP32 FreeRTOS firmware for sensing and all safety decisions; Arduino Mega + RAMPS 1.4 for stepper control
 - Browser dashboard with a FastAPI backend for live monitoring, load-chart editing, calibration and logging
 - Safety software: 2-D load chart, selective predictive cut, fault mode, latched E-stop, dead-man stop
-- First advanced features: ZV input shaping on swing, outrigger-based tipping margin
+- First advanced features: ZVD input shaping on swing, outrigger-based tipping margin
 - Capacity measurement and acceptance testing on the scale model
 - Out of scope for now: hydraulics, learned tipping prediction, operator scoring, use on a real crane
 
@@ -148,7 +148,7 @@ Limitations of the current situation:
 * Software-controlled (bit-banged) I2C on four buses
 * Complementary filter for the IMU boom angle
 * Bilinear load-chart lookup with predictive, per-direction motion cut
-* Zero-vibration (ZV) input shaping for swing anti-sway
+* Zero-vibration-and-derivative (ZVD) input shaping for swing anti-sway
 * Python, FastAPI, WebSocket, pyserial (backend)
 * React, TypeScript, Vite, Recharts (dashboard)
 * CAD Design (Fusion 360), 3D printing and laser cutting
@@ -253,7 +253,7 @@ The swing axis is a NEMA17 with a 20:1 cycloidal reducer, on a turntable resting
 
 ### Software Implementation
 
-The ESP32 firmware (`software/firmware/esp32_mainv2`) runs six FreeRTOS tasks: sensors (100 Hz) and safety (50 Hz) on core 1; commands, serial output, the swing/boom/IMU bus (100 Hz) and flash storage on core 0. Each resource has one owner task. It talks to the PC over USB at 115200 baud and to the Mega over UART at 9600 baud using text commands (`M1`–`M4`, `T0`, `RST`, `SLI`, `LC`, `CAL0`–`CAL8`). The Mega program (`mega_executor`) steps the motors with a lift ramp, the swing ZV shaper and a dead-man. The FastAPI backend (`software/sli_desktop/backend`) streams telemetry over WebSocket, takes REST commands, logs CSV and stores chart profiles. The React dashboard (`software/sli_desktop/dashboard`) shows live values, hold-to-run controls, the load-chart editor with a range diagram, calibration tools and a lift recorder.
+The ESP32 firmware (`software/firmware/esp32_mainv2`) runs six FreeRTOS tasks: sensors (100 Hz) and safety (50 Hz) on core 1; commands, serial output, the swing/boom/IMU bus (100 Hz) and flash storage on core 0. Each resource has one owner task. It talks to the PC over USB at 115200 baud and to the Mega over UART at 9600 baud using text commands (`M1`–`M4`, `T0`, `RST`, `SLI`, `LC`, `CAL0`–`CAL8`). The Mega program (`mega_executor`) steps the motors with a lift ramp, the swing ZVD shaper and a dead-man. The FastAPI backend (`software/sli_desktop/backend`) streams telemetry over WebSocket, takes REST commands, logs CSV and stores chart profiles. The React dashboard (`software/sli_desktop/dashboard`) shows live values, hold-to-run controls, the load-chart editor with a range diagram, calibration tools and a lift recorder.
 
 ---
 
@@ -348,11 +348,16 @@ Open the dashboard at `http://localhost:5173` and connect to the ESP32's COM por
 
 | Test No. | Test Description | Expected Result | Actual Result | Status      |
 | -------- | ---------------- | --------------- | ------------- | ----------- |
-| 1        | Maximum lift, telescope retracted, boom 7°, SLI off | Record the motor stall limit | 1000 g and 950 g | Measured |
-| 2        | Maximum lift, telescope retracted, boom 12° | Record the motor stall limit | 900 g and 800 g | Measured |
-| 3        | Maximum lift, telescope retracted, boom 53° | Record the motor stall limit | 750 g | Measured |
-| 4        | Maximum lift, full extension, boom 0–50° | Record the motor stall limit | about 600 g | Measured |
-| 5        | SLI acceptance tests on the crane (T01–T14: telemetry, IMU and load accuracy, chart, states, selective cut, FAULT, E-stop, dead-man, modes) | As per the test plan | — | Pending |
+| E3 | Load accuracy, five unseen masses 0.20–0.85 kg, 4–40° | Small error after tilt correction | Within 1.95 % in all 26 holds (−16.4 % at 42° without correction) | Done |
+| E2 | Boom angle against a phone inclinometer (1° resolution), 0–50° | Agreement within the reference | +0.11° mean, −0.30 to +0.42° over 21 holds | Done |
+| E5 | Cut rules on boom up, 0.95 kg, medium and fast speed | No overshoot past the rated load | Reactive went over on every approach; none of the 28 predictive and speed-aware approaches went over (highest 100.0 %) | Done |
+| E1 | Boom angle at standstill with the 12 V supply and drivers on | Steady angle under motor noise | Within about 0.5° | Done |
+| E11 | Telescope against a tape measure, 8 returns to 40 mm | Repeatable extension | 39.80 mm mean, SD 0.32 mm | Done |
+| E11 | Maximum lift per extension | Record the motor stall limit | 1.75 kg retracted to 1.35 kg at 50 mm | Done |
+| E11 | Outrigger sensors against the load moment | Follow the moment | r = 0.86 and 0.94 (uncalibrated) | Done |
+| E10 | Hook sway after a swing stop, shaper off and on (exploratory) | Less sway with the shaper | 2.51 → 1.27 mm RMS (−49 %) | Done |
+
+Full methods and numbers are in the two papers; [data/README.md](data/README.md) maps every figure, table and number to its recordings and script.
 
 ---
 
@@ -378,20 +383,15 @@ Open the dashboard at `http://localhost:5173` and connect to the ESP32's COM por
 ![Setup with dashboard](docs/reviews/review2_geotag_setup_with_dashboard.jpg)
 ![Team](docs/reviews/review2_geotag_team.jpg)
 
-Video Link:
-
-````markdown
-[Project Demo Video](https://drive.google.com/your-video-link)
-````
+Video: [project demo on YouTube](https://www.youtube.com/watch?v=u0mv6QGTxTg). Short test clips are in [images/videos](images/videos).
 
 ---
 
 ## Applications
 
-1. Low-cost safe load indicator for small truck-mounted pick-and-carry cranes
-2. Retrofit overload protection for older or low-capacity lifting equipment
-3. Teaching and research platform for crane safety, load charts and anti-sway control
-4. Test bed for crane control and monitoring algorithms before trying them on real cranes
+1. Teaching and research platform for crane safety, load charts and anti-sway control
+2. Test bed for crane control and monitoring algorithms before trying them on real cranes
+3. Reference design for a look-ahead safe load indicator (a starting point, not a certified device)
 
 ---
 
@@ -406,17 +406,17 @@ Video Link:
 
 ## Limitations
 
-1. Crane acceptance tests are still pending; the chart is a motor stall limit, not a stability limit
-2. The load is not yet corrected for the rope angle, and the boom angle comes from the IMU, which shows 1–2° of jitter with the 12 V supply on
-3. All stops are in software; there is no hardware E-stop or limit switch yet
-4. Scale model only: lifts under 1 kg, turntable plate not held down, not certified for real cranes
+1. The load chart is a motor stall limit, not a stability limit
+2. The load is not corrected for rope swing, and the boom angle comes from the IMU, checked only against a 1° phone inclinometer
+3. All stops are in software; there is no hardware E-stop or limit switch
+4. Scale model only: lifts up to 1.75 kg, turntable not held down, not certified for real cranes
 
 ---
 
 ## Future Scope
 
-1. Run the crane acceptance tests and improve dashboard ergonomics (Review 2 feedback)
-2. Hardware E-stop on the 12 V supply, lift-axis limit switches, turntable hold-down rollers, pull-down on the winch driver's sleep pin
+1. Improve dashboard ergonomics (Review 2 feedback)
+2. Hardware E-stop on the 12 V supply, lift-axis limit switches, turntable hold-down rollers
 3. Rope-angle load correction, boom-encoder calibration cross-checked with the IMU, stability-based chart and tipping limit in the cut logic
 4. Operator scoring, learned tipping prediction and trials on a real crane
 

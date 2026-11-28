@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# figures and intermediate files rebuilt by the analysis scripts
+data/analysis/out/
+data/analysis/*.png
+data/E11_testbed/fsr_moment.pdf
+data/E11_testbed/fsr_moment.png
+data/E11_testbed/*_fsrholds.csv

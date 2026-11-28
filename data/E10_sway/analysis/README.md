@@ -15,11 +15,11 @@ This is ZVD on the **default** pendulum length (period 13.5 % short) against **n
 | `trials.csv` | One row per trial (times, swing angle, tracking quality, peak, RMS) |
 | `final.json` | Same trials plus the full band-passed sway trace of each |
 | `sync.json` | Video ↔ log offsets and every swing release from the encoder |
-| `lift_20261120_162126.*` | Backend log "Swing-shaper_off" (copy; `backend/logs` is gitignored) |
-| `lift_20261120_162334.*` | Backend log "Swing-shaper_on" |
+| `../lift_20261120_162126.*` | Backend log "Swing-shaper_off" (one folder up) |
+| `../lift_20261120_162334.*` | Backend log "Swing-shaper_on" (one folder up) |
 | `e10_ab.py` | Reference: the A/B analysis cleaned into one script (written after the fact, **not run**) |
 | `pilot_8429.py` | Reference: the pilot-clip analysis as one script |
-| `scratch/` | The working scratchpad copied as-is: the scripts and outputs that produced the numbers |
+| `scratch/` | The working scratchpad copied as-is: the scripts and outputs that produced the published numbers (`scratch/ab/final.py` gives `final.json`). Its scripts open `IMG_8433.MOV` / `IMG_8434.MOV` from the current folder, so rename the Zenodo videos back to those names or edit the path |
 
 The videos are not in this repo (100 MB+) and go in a separate Zenodo record. In the scripts and notes below, `IMG_8429` = `e10_slowmo_trial.MOV` (pilot), `IMG_8433` = `e10_sway_shaper_off_lift_20261120_162126.MOV` (off) and `IMG_8434` = `e10_sway_shaper_on_lift_20261120_162334.MOV` (on).
 
@@ -131,8 +131,6 @@ A first pass done before the logs were found gave -35 % RMS (n = 4 / 7). It took
 ## Next (optional)
 
 - `SHP 1 L269` for this load, 5 off + 5 on at the same speed, recorded in the backend.
-- Black book and papers still say "ZV": update to ZVD with these numbers.
-- The firmware change is not committed yet.
 
 ## `scratch/` map (what produced the numbers)
 
