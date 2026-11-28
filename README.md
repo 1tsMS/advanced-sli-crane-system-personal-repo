@@ -371,10 +371,12 @@ Full methods and numbers are in the two papers; [data/README.md](data/README.md)
 
 **Scale-model crane**
 
-![Crane full setup](images/crane_full_setup.webp)
-![Boom tip with load cell and IMU](images/crane_boom_tip_loadcell_imu.webp)
-![Boom lift leadscrew](images/crane_boom_lift_leadscrew.webp)
-![Winch drum](images/crane_winch_drum.webp)
+![Final build with the counterweights](images/photos/final_build_front_1.jpg)
+![Crane with the electronics](images/photos/crane_with_electronics_side.jpg)
+![Boom lift leadscrew](images/photos/boom_lift_leadscrew_closeup.jpg)
+![Winch drum](images/photos/winch_closeup.jpg)
+
+The `images/crane_*.webp` files are the same photos with the background replaced by an AI image tool, kept for slides; they are not used as evidence.
 
 **Review 2 geotagged photos (5 Nov 2026)**
 
