@@ -19,7 +19,7 @@ This is ZVD on the **default** pendulum length (period 13.5 % short) against **n
 | `../lift_20261120_162334.*` | Backend log "Swing-shaper_on" (one folder up) |
 | `e10_ab.py` | Reference: the A/B analysis cleaned into one script (written after the fact, **not run**) |
 | `pilot_8429.py` | Reference: the pilot-clip analysis as one script |
-| `scratch/` | The working scratchpad copied as-is: the scripts and outputs that produced the published numbers (`scratch/ab/final.py` gives `final.json`). Its scripts open `IMG_8433.MOV` / `IMG_8434.MOV` from the current folder, so rename the Zenodo videos back to those names or edit the path |
+| `scratch/` | The working folder copied as-is: the scripts and outputs that produced the published numbers (`scratch/ab/final.py` gives `final.json`). Its scripts open `IMG_8433.MOV` / `IMG_8434.MOV` from the current folder, so rename the Zenodo videos back to those names or edit the path |
 
 The pilot clip is in [images/videos](../../../images/videos). The two A/B videos are too large for GitHub (167 and 340 MB) and are in a separate Zenodo record. In the scripts and notes below, `IMG_8429` = `e10_slowmo_trial.MOV` (pilot), `IMG_8433` = `e10_sway_shaper_off_lift_20261120_162126.MOV` (off) and `IMG_8434` = `e10_sway_shaper_on_lift_20261120_162334.MOV` (on).
 

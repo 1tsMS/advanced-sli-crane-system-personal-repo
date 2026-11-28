@@ -290,8 +290,9 @@ advanced-sli-crane-system-personal-repo/
 │   ├── system_architecture_v2.png
 │   ├── circuit_diagram.png
 │   ├── flowchart.png
-│   ├── crane_*.webp
-│   └── dashboard_*.jpg
+│   ├── dashboard_*.jpg
+│   ├── photos/            (build and test photos)
+│   └── videos/            (demo and test clips)
 │
 ├── reference/
 │   └── reference papers/  (list of papers; PDFs not redistributed)
@@ -362,29 +363,10 @@ Full methods and numbers are in the two papers; [data/README.md](data/README.md)
 
 ## Result Images / Videos
 
-**Dashboard**
+![The OpenASLI crane with its counterweights](images/photos/final_build_front_1.jpg)
+![Dashboard](images/ui_crane.jpg)
 
-![Main dashboard](images/dashboard_main.jpg)
-![Load chart tab](images/dashboard_load_chart.jpg)
-![Lift recorder](images/dashboard_lift_recorder.jpg)
-
-**Scale-model crane**
-
-![Final build with the counterweights](images/photos/final_build_front_1.jpg)
-![Crane with the electronics](images/photos/crane_with_electronics_side.jpg)
-![Boom lift leadscrew](images/photos/boom_lift_leadscrew_closeup.jpg)
-![Winch drum](images/photos/winch_closeup.jpg)
-
-The `images/crane_*.webp` files are the same photos with the background replaced by an AI image tool, kept for slides; they are not used as evidence.
-
-**Review 2 geotagged photos (5 Nov 2026)**
-
-![Bench setup](docs/reviews/review2_geotag_bench_setup.jpg)
-![Demonstration to the reviewer](docs/reviews/review2_geotag_demo_to_reviewer.jpg)
-![Setup with dashboard](docs/reviews/review2_geotag_setup_with_dashboard.jpg)
-![Team](docs/reviews/review2_geotag_team.jpg)
-
-Video: [project demo on YouTube](https://www.youtube.com/watch?v=u0mv6QGTxTg). Short test clips are in [images/videos](images/videos).
+More build and test photos are in [images/photos](images/photos) and the Review 2 photos are in [docs/reviews](docs/reviews). Video: [project demo on YouTube](https://www.youtube.com/watch?v=u0mv6QGTxTg). Short test clips are in [images/videos](images/videos).
 
 ---
 
