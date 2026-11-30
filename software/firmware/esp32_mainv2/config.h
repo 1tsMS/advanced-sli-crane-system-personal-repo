@@ -44,8 +44,8 @@
 // (Plausible load ceiling: SLI_MAX_LOAD_KG in safety_logic.h)
 #define HX711_DEFAULT_SCALE  459517.6f
 // Load-cell boom-angle correction (load_angle.h): mounting offset phi and on/off.
-// [ ] phi not yet read back from the crane (not in DBG before 2026-11-09): set from
-//     the LOAD_CAL line of the next DBG, then LOAD_ANGLE_ON_DEFAULT -> true.
+// These defaults apply only until the first CAL9: CAL9 fits phi and saves phi and the
+// on flag to NVS (persist_setLoadAngle). On the test crane CAL9 gave phi = -8.7 deg.
 #define LOAD_ANGLE_PHI_DEFAULT  0.0f
 #define LOAD_ANGLE_ON_DEFAULT   false
 
@@ -79,10 +79,11 @@
 #define WINCH_REVERSED  1
 // Winch runs at a fixed duty, whatever speed the command carries (255 = 100 %).
 #define WINCH_PWM       230   // ~90 %
-// DRV8833 EEP (nSLEEP): GPIO4 with a 10k pull-down to GND. The ESP32 itself drives
+// DRV8833 EEP (nSLEEP): GPIO4, no external resistor. The ESP32 itself drives
 // GPIO14 at boot (a PWM burst) and leaves pins floating while flashing; with EEP tied
-// to 3.3 V that spun the winch and the rope encoder missed the turns. The pull-down
-// keeps the driver asleep (outputs off) until the firmware wakes it in N20Encoder::begin().
+// to 3.3 V that spun the winch and the rope encoder missed the turns. The driver's own
+// pull-down on EEP keeps it asleep (outputs off) until the firmware wakes it in
+// N20Encoder::begin().
 // GPIO4 has no boot function; GPIO12 is a strapping pin and must stay low at reset.
 #define DRV_SLEEP  4
 
@@ -131,8 +132,7 @@
 #define ROPE_DEFAULT_INVERT        true
 
 // Telescope AS5600: mm of linear travel per full encoder revolution
-// Calibrated from physical test: 50mm actual = 2.625 revs (-21mm at 8mm/rev) -> 19.048 mm/rev
-// Recalibrated 2026-11-09 (CAL8, read back with DBG): 8.11 mm/rev, not inverted
+// T8 leadscrew, 8 mm lead. Calibrated 2026-11-09 (CAL8, read back with DBG): 8.11 mm/rev, not inverted
 #define TELE_MM_PER_REVOLUTION  8.11f
 #define TELE_DEFAULT_INVERT     false
 

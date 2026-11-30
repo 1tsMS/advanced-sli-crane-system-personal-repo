@@ -1,76 +1,67 @@
-# Advanced SLI — Protoboard Connections
+# Connections
 
-## Architecture
+Pin numbers match `software/firmware/esp32_mainv2/config.h` and `mega_executor/mega_executor.ino`. Drawing: [wiring_diagram.pdf](wiring_diagram.pdf). Boom-tip board: [boom_tip_board.pdf](boom_tip_board.pdf).
 
-ESP32 = sensor acquisition + safety/control brain
-Mega 2560 + RAMPS 1.4 = stepper motor executor (3 axes only)
-N20 winch (DRV8833) = driven directly by ESP32, not RAMPS
+Everything on the ESP32 side sits on one protoboard: the ESP32 and the DRV8833 on header pins, the cables on JST connectors. The ESP32 is powered by the PC over USB. Its VIN (about 4.5 to 5 V) feeds the boom-tip board and the DRV8833, and its 3V3 pin feeds the encoders, the force sensors and the I2C pull-ups.
 
----
+## ESP32 cables
 
-## ESP32 (30-pin) — Sensor + Control Brain
-
-### I2C — 3 separate buses (AS5600 all share address 0x36, cannot share a bus)
-
-| Bus | Type | SDA | SCL | Device(s) |
-|---|---|---|---|---|
-| I2C Bus 0 | Hardware (`Wire`) | GPIO21 | GPIO22 | AS5600 — Swing |
-| I2C Bus 1 | Hardware (`Wire1`) | GPIO25 | GPIO26 | AS5600 — Boom Lift |
-| I2C Bus 2 | Software/bit-banged | GPIO32 | GPIO33 | AS5600 — Telescope + MPU6050 (top of boom, shares bus — different address 0x68, no conflict) |
-
-### Analog — Outrigger Force Sensors (FSR RP-C18.3-ST)
-
-| Signal | GPIO | Notes |
-|---|---|---|
-| FSR 1 | GPIO34 | ADC1, input-only pin |
-| FSR 2 | GPIO35 | ADC1, input-only pin |
-| FSR 3 | GPIO36 | ADC1, input-only pin |
-| FSR 4 | GPIO39 | ADC1, input-only pin |
-
-### Load Cell (Top/Hook) — HX711
-
-| Signal | GPIO |
-|---|---|
-| DT | GPIO4 |
-| SCK | GPIO27 |
-
-### Winch — N20 (encoder-integrated) via DRV8833
-
-| Signal | GPIO | Notes |
-|---|---|---|
-| DRV8833 AIN1 | GPIO13 | Direction/PWM |
-| DRV8833 AIN2 | GPIO14 | Direction/PWM |
-| DRV8833 STBY | GPIO12 (or tie to 3.3V if always-enabled) | Confirm before final wiring |
-| N20 Encoder A | GPIO18 | Interrupt-capable |
-| N20 Encoder B | GPIO19 | Interrupt-capable |
-
-### Communication
-
-| Link | ESP32 Pin | Connects To |
-|---|---|---|
-| UART2 TX | GPIO17 | Mega RX1 (Pin 19) |
-| UART2 RX | GPIO16 | Mega TX1 (Pin 18) |
-| UART0 (USB) | Built-in | PC (telemetry to PyQt dashboard) |
-
-### Power
-
-- 5V / 3.3V and GND common rail for all sensors (check each sensor's rated voltage individually — AS5600 and MPU6050 breakouts are typically 3.3-5V tolerant, FSR voltage divider reference should match ADC reference)
-
----
-
-## Mega 2560 + RAMPS 1.4 — Motor Executor (3 stepper axes)
-
-| Axis | RAMPS Slot | Driver | Motor |
+| Connector | Pin | Signal | ESP32 |
 |---|---|---|---|
-| X | X | A4988 | Swing — NEMA17 |
-| Y | Y | A4988 | Telescope — NEMA17 |
-| Z | Z | A4988 | Boom Lift — NEMA17 |
-| E0 | — | Unused | (winch moved to ESP32, not RAMPS) |
+| J1 boom-tip board, 6-pin JST | 1 | 5V | VIN |
+| | 2 | GND | GND |
+| | 3 | SDA (MPU6050, I2C bus 0) | GPIO21 |
+| | 4 | SCL (MPU6050, I2C bus 0) | GPIO22 |
+| | 5 | HX711 DT | GPIO16 |
+| | 6 | HX711 SCK | GPIO17 |
+| J2 boom AS5600, 4-pin JST | 1, 2 | VCC, GND | 3V3, GND |
+| | 3, 4 | SDA, SCL (bus 1) | GPIO25, GPIO26 |
+| J3 telescope AS5600, 4-pin JST | 1, 2 | VCC, GND | 3V3, GND |
+| | 3, 4 | SDA, SCL (bus 2) | GPIO15, GPIO5 |
+| J4 swing AS5600, 4-pin JST | 1, 2 | VCC, GND | 3V3, GND |
+| | 3, 4 | SDA, SCL (bus 3) | GPIO32, GPIO33 |
+| J5 outrigger force sensors, 5-pin JST | 1 | common supply | 3V3 |
+| | 2, 3 | front left, front right | GPIO34, GPIO35 |
+| | 4, 5 | rear left, rear right | GPIO39, GPIO36 |
+| J6 N20 winch, 6-pin JST | 1, 2 | motor M1, M2 | DRV8833 OUT1, OUT2 |
+| | 3, 4 | encoder VCC, GND | 3V3, GND |
+| | 5, 6 | encoder A, B | GPIO18, GPIO19 |
 
-| Signal | Mega Pin | Connects To |
+All four I2C buses are bit-banged in firmware, one device per bus (every AS5600 has the same address, 0x36; the MPU6050 is 0x68). Each SDA and SCL line has a 4.7 kΩ pull-up to 3V3 on the protoboard. GPIO15 and GPIO5 are strapping pins that must be high at reset; the pull-ups keep them high.
+
+Each force sensor sits between 3V3 and its ADC pin, with a 10 kΩ resistor from the ADC pin to GND (ADC1 pins only, 0 to 3.3 V).
+
+## DRV8833 (winch driver, header pins)
+
+| DRV8833 | Connects to |
+|---|---|
+| VCC (VM) | ESP32 VIN (5 V) |
+| GND | GND |
+| IN1, IN2 | GPIO13, GPIO14 (PWM) |
+| EEP (sleep) | GPIO4 |
+| OUT1, OUT2 | J6 pins 1, 2 |
+
+The driver stays asleep until the firmware pulls EEP high after setting the brake, so the winch does not move while the ESP32 boots or is flashed. The N20 is a 12 V motor run from 5 V, so the winch is slower than its rating.
+
+## ESP32 to Arduino Mega (2 wires)
+
+| ESP32 | Mega |
+|---|---|
+| GPIO27 (TX2) | D19 (RX1) |
+| GND | GND |
+
+57600 baud. The ESP32 only sends; the Mega's TX1 (D18, a 5 V signal) is not connected.
+
+## Mega 2560 + RAMPS 1.4 (steppers)
+
+| RAMPS slot | Axis | STEP, DIR, EN (Mega pins) |
 |---|---|---|
-| Serial1 RX1 | Pin 19 | ESP32 GPIO17 (TX2) |
-| Serial1 TX1 | Pin 18 | ESP32 GPIO16 (RX2) |
-| Power In | RAMPS power terminal | 12V PSU |
+| X | swing | 54, 55, 38 |
+| Y | telescope | 60, 61, 56 |
+| Z | boom | 46, 48, 62 |
 
----
+Three A4988 drivers. Each NEMA17 (17HS8401) connects to its slot with its 4-wire cable. The S-180-12 supply (12 V, 15 A) feeds the RAMPS power input only. Link its −V terminal to its earth (FG) terminal: this cut the noise on the boom-tip sensors.
+
+## Grounds
+
+One common ground: ESP32, protoboard, boom-tip board, DRV8833 and the Mega are joined through the cables above.
