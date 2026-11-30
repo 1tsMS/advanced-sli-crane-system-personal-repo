@@ -216,7 +216,7 @@ Students must update this section every week.
 | File Type       | File Name / Link | Description |
 | --------------- | ---------------- | ----------- |
 | CAD Model       | [hardware/cad_model](hardware/cad_model) | Full assembly (`OpenSLI.f3d`, `OpenSLI.step`), every printed part as STL, and the top and bottom turntable discs as DXF |
-| Circuit Diagram | [images/circuit_diagram.png](images/circuit_diagram.png), [hardware/connections.md](hardware/connections.md) | ESP32, Mega and sensor connections with GPIO numbers |
+| Circuit Diagram | [hardware/wiring_diagram.pdf](hardware/wiring_diagram.pdf), [hardware/boom_tip_board.pdf](hardware/boom_tip_board.pdf), [images/circuit_diagram.png](images/circuit_diagram.png), [hardware/connections.md](hardware/connections.md) | Wiring, boom-tip sensor board and ESP32, Mega and sensor connections with GPIO numbers |
 | PCB Design      | — | Prototype (perf) board, no PCB file |
 | Flowchart       | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
 | Simulation File |                  |             |

@@ -21,7 +21,7 @@ The crane lifts up to 1.75 kg with the telescope retracted and 1.35 kg at 50 mm,
 - ESP32 for sensing and safety, Arduino Mega 2560 with RAMPS 1.4 and three A4988 drivers for the steppers, DRV8833 for the winch (sleep pin on GPIO 4)
 - S-180-12 supply (12 V, 15 A) for the motors, ESP32 powered over USB
 
-Pin list and wiring: [connections.md](connections.md).
+Pin list and wiring: [connections.md](connections.md). Wiring diagram: [wiring_diagram.pdf](wiring_diagram.pdf). Boom-tip sensor board with its supply filter: [boom_tip_board.pdf](boom_tip_board.pdf).
 
 ## CAD files
 
