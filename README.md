@@ -1,5 +1,9 @@
 # BE Capstone Project
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685834.svg)](https://doi.org/10.5281/zenodo.24685834)
+
+Archived on Zenodo: design files, firmware, software and recordings [10.5281/zenodo.24685834](https://doi.org/10.5281/zenodo.24685834) (v1.0.0: [10.5281/zenodo.24685835](https://doi.org/10.5281/zenodo.24685835)), test videos [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958).
+
 ## Project Title
 
 **Advanced SLI**
@@ -217,7 +221,7 @@ Students must update this section every week.
 | Flowchart       | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
 | Simulation File |                  |             |
 
-**Photos and videos.** Build and test photos are in [images/photos](images/photos). Videos are in [images/videos](images/videos): boom lift, swing and outrigger force demos, the boom angle checked against a phone inclinometer (E2, short clip and full run), the telescope checked against a tape measure (E11) and the slow-motion sway pilot (E10). Three videos are too large for GitHub and are in a separate Zenodo record (link to be added): the E10 sway runs with the shaper off and on, which match recordings `lift_20261120_162126` and `lift_20261120_162334`, and the first model test.
+**Photos and videos.** Build and test photos are in [images/photos](images/photos). Videos are in [images/videos](images/videos): boom lift, swing and outrigger force demos, the boom angle checked against a phone inclinometer (E2, short clip and full run), the telescope checked against a tape measure (E11) and the slow-motion sway pilot (E10). Three videos are too large for GitHub and are in a separate Zenodo record ([10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958)): the E10 sway runs with the shaper off and on, which match recordings `lift_20261120_162126` and `lift_20261120_162334`, and the first model test.
 
 ---
 

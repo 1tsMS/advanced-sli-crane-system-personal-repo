@@ -8,7 +8,7 @@ Each lift is saved by the dashboard's recorder as `lift_<date>_<time>.csv` (one 
 | `E2_boom_angle` | Boom angle against a phone inclinometer |
 | `E3_load_accuracy` | Load on five unseen masses at 4 to 42° |
 | `E5_cut_rules` | Reactive, predictive and speed-aware cut rules on boom up |
-| `E10_sway` | Hook sway after a swing stop, shaper off and on (videos in a separate Zenodo record) |
+| `E10_sway` | Hook sway after a swing stop, shaper off and on (videos in [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958)) |
 | `E11_testbed` | Boom and telescope repeatability, backlash, maximum lift, outrigger sensors |
 
 Main CSV columns: `t` (s), `load` (kg, tilt-corrected), `pct` (load %, 999 outside the chart), `capKg` (rated load from the chart), `state` (OK, WARN, CUT, FAULT), `mode` (ARMED, BYPASS, OFF), `blocked` (bitmask: 1 and 2 swing, 4 boom down, 8 boom up, 16 retract, 32 extend, 64 hoist, 128 pay-out), `boom` (°), `ext` (mm), `swing` (°), `fsr1` to `fsr4` (raw ADC counts), `m1` to `m4` (motor command for swing, boom, telescope, winch: -1, 0 or 1).
