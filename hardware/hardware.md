@@ -39,12 +39,13 @@ Print in PLA+ with 15 % gyroid infill, 0.3 mm layers for large parts and 0.24 mm
 | `swing_disk` | 1 | Turntable disc, only if it is printed instead of laser cut |
 | `trunnion_mount`, `trunnion_mount2` | 1 each | Pivoting mount of the boom-lift motor |
 | `tnut_connector` | 1 | Joint between the boom leadscrew nut and the boom |
-| `spacer_coupling` | 1 | Spacer coupling |
+| `spacer_coupling` | 1 | 71 mm spacer on the telescope motor shaft that holds the aluminium coupling |
+| `circlip` | 2 | Retaining rings in the gearbox |
 | `Nema17_cover` | 1 | Motor cover |
 | `Boom_body` | 1 | Boom |
 | `extension_body` | 1 | Telescope (inner boom) |
 | `boomtop` | 1 | Boom tip carrying the load cell and the sensor board |
-| `winch_housing`, `winch_housing_cover`, `winch_gear_drum` | 1 each | Winch |
+| `winch_housing`, `winch_housing_cover`, `winch_worm_gear`, `winch_gear_drum` | 1 each | Winch: housing, worm and worm-wheel drum |
 | `hook` | 1 | Hook |
 
 ## Other mechanical parts
@@ -52,6 +53,7 @@ Print in PLA+ with 15 % gyroid infill, 0.3 mm layers for large parts and 0.24 mm
 - Three 6702 bearings (15 × 21 × 4 mm) and two printed circlips in the cycloidal gearbox, held by four M3 × 25 mm screws
 - Four 608ZZ bearings on the support pillars
 - Two T8 leadscrews (8 × 100 mm) with copper nuts, for the boom and the telescope
+- Two aluminium 5 to 8 mm shaft couplings (EasyMech). The boom motor drives its leadscrew through one directly. For the telescope, the printed spacer coupling (71 mm) sits on the motor shaft and the second aluminium coupling is pressed into it 55.6 mm from the motor end
 - M3 × 5 mm and M3 × 8 mm screws for the rest of the assembly
 - About 3 mm nylon rope for the winch
 - Two 1 kg cast-iron scale weights as the counterweight

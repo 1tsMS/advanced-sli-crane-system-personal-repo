@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685834.svg)](https://doi.org/10.5281/zenodo.24685834)
 
-Archived on Zenodo: design files, firmware, software and recordings [10.5281/zenodo.24685834](https://doi.org/10.5281/zenodo.24685834) (v1.0.0: [10.5281/zenodo.24685835](https://doi.org/10.5281/zenodo.24685835)), test videos [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958).
+Archived on Zenodo: design files, firmware, software and recordings [10.5281/zenodo.24685834](https://doi.org/10.5281/zenodo.24685834) (all versions), test videos [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958).
 
 ## Project Title
 

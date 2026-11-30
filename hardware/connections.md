@@ -60,7 +60,7 @@ The driver stays asleep until the firmware pulls EEP high after setting the brak
 | Y | telescope | 60, 61, 56 |
 | Z | boom | 46, 48, 62 |
 
-Three A4988 drivers. Each NEMA17 (17HS8401) connects to its slot with its 4-wire cable. The S-180-12 supply (12 V, 15 A) feeds the RAMPS power input only. Link its −V terminal to its earth (FG) terminal: this cut the noise on the boom-tip sensors.
+Three A4988 drivers. Each NEMA17 (17HS8401) connects to its slot with its 4-wire cable. The S-180-12 supply (12 V, 15 A) feeds the RAMPS power input only, and the Mega takes its power from the RAMPS board. The microstep jumpers under the drivers were not recorded: they change only the speed for a given command, because every angle and position is measured by the encoders and the IMU. Link its −V terminal to its earth (FG) terminal: this cut the noise on the boom-tip sensors.
 
 ## Grounds
 
