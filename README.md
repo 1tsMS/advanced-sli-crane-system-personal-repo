@@ -1,30 +1,23 @@
-# BE Capstone Project
+# OpenASLI Crane
+
+An open-source, low-cost instrumented telescopic crane testbed for load-safety and anti-sway experiments.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24685834.svg)](https://doi.org/10.5281/zenodo.24685834)
 
-Archived on Zenodo: design files, firmware, software and recordings [10.5281/zenodo.24685834](https://doi.org/10.5281/zenodo.24685834) (all versions), test videos [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958).
-
-## Project Title
-
-**Advanced SLI**
+Archived on Zenodo: design files, firmware, software, build assets and recordings [10.5281/zenodo.24685834](https://doi.org/10.5281/zenodo.24685834) (all versions; v1.0.2 at [10.5281/zenodo.24689874](https://doi.org/10.5281/zenodo.24689874)), test videos [10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958).
 
 ---
 
-## Team Details
+## Authors & Affiliations
 
-| Sr. No. | Name of Student | Roll No. | Branch | Email ID |
-|---|---|---|---|---|
-| 1 | Mohammed Salah Altaf Chogle | 41 | Automation & Robotics | 2023.mohammed.chogle@ves.ac.in |
-| 2 | Ali Kalsekar | 53 | Automation & Robotics | d2024.ali.kalsekar@ves.ac.in |
-| 3 | Aayush Kadam | 51 | Automation & Robotics | 2023.aayush.kadam@ves.ac.in |
+Department of Automation and Robotics, Vivekanand Education Society's Institute of Technology (VESIT), Mumbai 400074, India.
 
----
-
-## Guide Details
-
-**Project Guide:** Gopalkrishnan Narayanan 
-**Department:** Automation and Robotics  
-**Institute:** VESIT, Mumbai  
+| Name | Role | Email | ORCID |
+|---|---|---|---|
+| Mohammed Salah Chogle | Author (Corresponding) | 2023.mohammed.chogle@ves.ac.in | [0009-0006-9579-7658](https://orcid.org/0009-0006-9579-7658) |
+| Ali Kalsekar | Author | d2024.ali.kalsekar@ves.ac.in | [0009-0008-4891-7404](https://orcid.org/0009-0008-4891-7404) |
+| Aayush Kadam | Author | 2023.aayush.kadam@ves.ac.in | [0009-0001-9392-3335](https://orcid.org/0009-0001-9392-3335) |
+| Gopalkrishnan Narayanan | Supervisor | n.gopalkrishnan@ves.ac.in | — |
 
 ---
 
@@ -114,21 +107,20 @@ Limitations of the current situation:
 
 ## Hardware Requirements
 
-| Sr. No. | Component | Specification | Quantity | Purpose |
-| ------- | --------- | ------------- | -------- | ------- |
-| 1       | NEMA17 Stepper Motor | 17HS8401 | 3 | Swing, boom lift, telescopic extension actuation |
-| 2       | N20 DC Gear Motor | 150 RPM, encoder-integrated | 1 | Winch (rope) drive |
-| 3       | ESP32 | 30-pin dev board | 1 | Main controller: sensors, SLI logic, commands |
-| 4       | Arduino Mega 2560 | — | 1 | Stepper executor (ramps, shaper, dead-man) |
-| 5       | RAMPS 1.4 | — | 1 | Stepper driver shield |
-| 6       | A4988 Stepper Driver | — | 4 (3 used) | Stepper motor driving |
-| 7       | DRV8833 Motor Driver | — | 1 | N20 winch drive |
-| 8       | AS5600 Magnetic Encoder | with magnet | 3 | Swing, boom and telescope motor rotation |
-| 9       | MPU6050 IMU | 6-axis | 1 | Boom angle at the boom tip |
-| 10      | HX711 + Load Cell | 5 kg | 1 | Hook load sensing at the boom tip |
-| 11      | Force Sensing Resistor | RP-C18.3-ST | 4 | Outrigger pad forces (tipping margin) |
-| 12      | Limit Switches | Mechanical | As required | Axis end-stop safety (planned) |
-| 13      | 12V Power Supply | 12V, 10A | 1 | System power |
+| ID | Component | Specification | Quantity | Purpose |
+|---|---|---|---|---|
+| E1 | NEMA17 Stepper Motor | 17HS8401, 4.2 kg-cm | 3 | Swing, boom lift, telescopic extension actuation |
+| E2 | Arduino Mega 2560 + RAMPS 1.4 + A4988 Kit | 5 A4988 drivers included (3 installed: X, Y, Z) | 1 kit | Stepper pulse execution (ramps, shaper, dead-man) |
+| E3 | ESP32 Development Board | 30-pin DevKit | 1 | Main controller: sensors, SLI logic, commands |
+| E4 | N20 DC Gear Motor | 12 V, 125 RPM, encoder-integrated | 1 | Winch (rope) drive (fed ~5 V via DRV8833) |
+| E5 | DRV8833 Motor Driver | Dual H-bridge | 1 | N20 winch drive (sleep pin wired to GPIO 4) |
+| E6 | AS5600 Magnetic Encoder | with diametric magnet | 3 | Swing, boom and telescope motor shaft rotation |
+| E7 | MPU6050 IMU | GY-521 6-axis | 1 | Boom elevation/pitch angle at the boom tip |
+| E8 | Load Cell + HX711 | 5 kg bar cell | 1 | Hook load sensing at the boom tip |
+| E9 | SmartElex HX711 | Split-supply board | 1 | Replacement load-cell amplifier on boom-tip sensor board |
+| E10 | Force Sensing Resistor | RP-C18.3-ST | 4 | Outrigger pad load distribution (tipping trend) |
+| E11 | 12 V Power Supply | SMPS S-180-12 (12 V, 15 A, 180 W) | 1 | RAMPS and stepper power |
+| E12 | Boom-Tip Filter Parts | Ferrite beads, 330 µH choke, resistors, decoupling caps | 1 lot | Supply and I2C/HX711 filtering at the boom tip |
 
 ---
 
@@ -166,62 +158,24 @@ Limitations of the current situation:
 4. System design: ESP32 + Mega architecture, sensors, load chart and safety logic
 5. Hardware/software development: crane mechanism, sensor sketches, firmware, backend, dashboard
 6. Integration: firmware v2 (FreeRTOS, software I2C), SLI and load chart, capacity measurement
-7. Testing and validation: crane acceptance tests T01–T14 (in progress)
-8. Documentation and publication
+7. Testing and validation: crane characterization and acceptance tests (`E1`–`E11`)
+8. Open-hardware documentation, reproducible data archive, and publication
 
----
-
-## Project Timeline
-
-| Week / Month | Task Planned          | Status                            |
-| ------------ | --------------------- | --------------------------------- |
-| Week 1       | Problem finalization  | Completed
-| Week 2       | Literature survey     | Completed                                  |
-| Week 3       | Requirement analysis  | Completed                                  |
-| Week 4       | System design         | Completed                                  |
-| Week 5       | Prototype development | Completed                                  |
-| Week 6       | Testing               | In Progress                                  |
-| Week 7       | Documentation         | In Progress                                  |
-| Week 8       | Paper writing         | Pending                                  |
-
----
-
-## Weekly Progress Updates
-
-Students must update this section every week.
-
-| Week   | Date | Work Completed | Work Planned for Next Week | Issues / Challenges | GitHub Commit Link |
-| ------ | ---- | -------------- | -------------------------- | ------------------- | ------------------ |
-| Week 1 | Feb 2026     | Finalized problem statement               |    Begin literature survey	                        |                     |                    |
-| Week 2 | Mar 2026     | Literature survey               | Incorporate review feedback, finalize scope                           |                     |                    |
-| Week 3 | Apr 2026     | Incorporated review feedback/modifications; finalized scope for submission               | Requirement analysis & component selection                           |                     |                    |
-| Week 4 | Jul 2026     | Requirement analysis & component selection               |                            |                     |                    |
-| Week 5 | Jul 2026     | Researched mechanical systems for prototype design               |                            |                     |                    |
-| Week 6 | Jul 2026     | Mechanical design & 3D CAD modelling               |                            |                     |                    |
-| Week 7 | Aug 2026     | 3D printing of mechanical parts and assembly               |                            |                     |                    |
-| Week 8 | Aug 2026     | Prototype PCB and electronic configuration               |                            |                     |                    |
-| Week 8 | Aug 2026     | Prototype testing done             | issues in model noted and updated laser cut files                           |                     |                    |
-| Week 9 | Sep 2026     | Connections and electronics finalised | Sensor integration                           |                     | [5e25973](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/5e25973) |
-| Week 10 | Sep 2026     | Test sketches for HX711, MPU6050, AS5600, FSR, N20 and both serial links | Firmware development                           |                     | [c3c4124](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/c3c4124) |
-| Week 11 | Sep 2026     | First firmware (3 FreeRTOS tasks), Mega executor, FastAPI backend and dashboard; hook and outrigger CAD | Calibration & implement basic load-chart safety limits                           | Telescope read 110 mm for 30 mm of travel; winch ran in one direction only | [584ee0f](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/584ee0f) |
-| Week 12 | Sep 2026     | Status report, reference papers; safety layer written on a separate branch | Build PyQt6 dashboard                           | Load cell and IMU not yet calibrated on the final crane | [cde4d75](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/cde4d75) |
-| Week 13 | Oct 2026     | Review; safety branch set aside; 34-minute logged run; new T-nut lift joint; sensor problems analysed | 	Implement PID-based anti-sway control; begin tipping-prediction groundwork                           | ESP32 reset on every connect, tare lost, telescope reset to 0, swing read 10.9° for 90° | [f72da55](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/f72da55) |
-| Week 14 | Oct 2026     | Firmware v2: 6 FreeRTOS tasks, software I2C on all buses, calibration in flash, dead-man motion; sensor hardening | 	Full system testing, bug fixes, results compilation, documentation                           | MPU6050 noise with the 12 V supply on | [e21fc42](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/e21fc42) |
-| Week 15 | Oct 2026     | SLI with 2-D load chart, selective and predictive cut, modes and load-chart tab; ranges, rope geometry and lift capacity measured | Research paper writing                          | Winch spun while flashing (sleep pin); turntable plate tips under heavy load | [a0afede](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/a0afede) |
-| Week 16 | Nov 2026     | Winch and telemetry refined; swing ZV shaper, tipping margin and lift recorder; Review 2 on 5 Nov ([feedback](docs/reviews/review2_evaluation_feedback.pdf)) | Crane validation tests; dashboard ergonomics and aesthetics (Review 2 feedback) | MPU noise: proto board rebuilt with JST connectors, π filter (15 Ω, 10 µF, 100 nF) and an inductor tried; still being resolved | [4a1f9b0](https://github.com/1tsMS/advanced_sli_BE_Project_2026_2027/commit/4a1f9b0) |
 ---
 
 ## Design Files
 
-| File Type       | File Name / Link | Description |
-| --------------- | ---------------- | ----------- |
-| CAD Model       | [hardware/cad_model](hardware/cad_model) | Full assembly (`OpenSLI.f3d`, `OpenSLI.step`), every printed part as STL, and the top and bottom turntable discs as DXF |
-| Circuit Diagram | [hardware/wiring_diagram.pdf](hardware/wiring_diagram.pdf), [hardware/boom_tip_board.pdf](hardware/boom_tip_board.pdf), [images/circuit_diagram.png](images/circuit_diagram.png), [hardware/connections.md](hardware/connections.md) | Wiring, boom-tip sensor board and ESP32, Mega and sensor connections with GPIO numbers |
-| PCB Design      | — | Prototype (perf) board, no PCB file |
-| Flowchart       | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
-| Simulation File |                  |             |
+| File Type | File Name / Link | Description |
+|---|---|---|
+| CAD Model | [hardware/cad_model](hardware/cad_model) | Full assembly (`OpenSLI.f3d`, `OpenSLI.step`), 27 printed part STLs (incl. `outrigger1/2`, `encoder_mount`, `magnet_spacer`), and turntable disc DXFs (`swing_disk_top.dxf`, `swing_disk_bottom.dxf`) |
+| 3D Print Plates | [hardware/all_3dprints.3mf](hardware/all_3dprints.3mf), [images/slicer](images/slicer) | Pre-arranged Creality Print project (7 plates, 724.81 g PLA+, 21 h 12 m) and plate screenshots |
+| Parts Index & CAD Visuals | [images/cad_renders_labeled/components_index.pdf](images/cad_renders_labeled/components_index.pdf), [images/cad_renders_labeled](images/cad_renders_labeled) | Master `E`/`M`/`L`/`P` parts index, labeled exploded views, cross-sections, and raw CAD renders ([images/cad_renders](images/cad_renders)) |
+| Circuit Diagram | [hardware/wiring_diagram.pdf](hardware/wiring_diagram.pdf), [hardware/boom_tip_board.pdf](hardware/boom_tip_board.pdf), [images/circuit_diagram.png](images/circuit_diagram.png), [hardware/connections.md](hardware/connections.md) | Pin-level wiring, boom-tip filter board schematic, and ESP32/Mega/sensor connections |
+| Mechanical Guide | [hardware/hardware.md](hardware/hardware.md) | `P1–P27` part index, slicing parameters, bearings, leadscrews, couplings, and fasteners |
+| PCB Design | — | Built on prototype perfboard (top/bottom photos in [images/photos](images/photos)) |
+| Flowchart | [images/flowchart.png](images/flowchart.png) | Evaluation order of the ESP32 safety task |
 
-**Photos and videos.** Build and test photos are in [images/photos](images/photos). Videos are in [images/videos](images/videos): boom lift, swing and outrigger force demos, the boom angle checked against a phone inclinometer (E2, short clip and full run), the telescope checked against a tape measure (E11) and the slow-motion sway pilot (E10). Three videos are too large for GitHub and are in a separate Zenodo record ([10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958)): the E10 sway runs with the shaper off and on, which match recordings `lift_20261120_162126` and `lift_20261120_162334`, and the first model test.
+**Photos and videos.** Build close-ups and test photos (unloaded gearbox, boom-tip load cell and rope path, boom-tip filter board, ESP32 carrier perfboard, leadscrews, winch) are in [images/photos](images/photos). Labeled exploded CAD renders and slicer plate layouts are in [images/cad_renders_labeled](images/cad_renders_labeled) and [images/slicer](images/slicer). Videos are in [images/videos](images/videos): boom lift, swing and outrigger force demos, the boom angle checked against a phone inclinometer (`E2`, short clip and full run), the telescope checked against a tape measure (`E11`), and the slow-motion sway pilot (`E10`). Three videos over GitHub's file-size limit are archived on Zenodo ([10.5281/zenodo.24685958](https://doi.org/10.5281/zenodo.24685958)): the `E10` sway runs with the shaper off and on (matching `lift_20261120_162126` and `lift_20261120_162334`) and the initial model test.
 
 ---
 
@@ -252,7 +206,7 @@ Students must update this section every week.
 
 ### Hardware Implementation
 
-The swing axis is a NEMA17 with a 20:1 cycloidal reducer, on a turntable resting on four pillar bearings. The turntable is two 4 mm laser-cut acrylic discs: the top one has 3.5 mm holes for the M3 screws, the bottom one 5.5 mm holes so the screw heads sit inside it and the underside stays flat for the bearings (it can also be printed from `swing_disk.stl`). The boom is raised by a self-locking leadscrew with a T-nut joint, and a second T8 leadscrew moves the telescope (8 mm lead, calibrated 8.11 mm per motor turn, 0–45 mm working range). The N20 winch is fixed on the boom; the rope runs along the telescope and over the 5 kg load cell at the boom tip. The AS5600 encoders sit on the stepper motors, each on its own I2C bus, and the MPU6050 has a fourth bus, all with 4.7 kΩ pull-ups. Four FSRs under the outrigger pads use the ESP32's ADC1. The Mega drives the three steppers through A4988 drivers on a RAMPS 1.4; the ESP32 drives the winch through a DRV8833 whose sleep pin is on GPIO4. The 12 V supply powers the RAMPS and the three steppers. The ESP32 is powered over USB, and its 5 V pin feeds the DRV8833 (winch) and the boom-tip board. The electronics sit on one protoboard with JST connectors, and the boom-tip board filters the sensor supply. Pins and cables: [hardware/connections.md](hardware/connections.md) and [hardware/wiring_diagram.pdf](hardware/wiring_diagram.pdf).
+The swing axis is a NEMA17 with a 20:1 cycloidal reducer, on a turntable resting on four pillar bearings. The turntable is two 4 mm laser-cut acrylic discs: the top one has 3.5 mm holes for the M3 screws, the bottom one 5.5 mm holes so the screw heads sit inside it and the underside stays flat for the bearings (it can also be printed from `swing_disk.stl`). The boom is raised by a self-locking leadscrew with a T-nut joint, and a second T8 leadscrew moves the telescope (8 mm lead, calibrated 8.11 mm per motor turn, 0–45 mm working range). The N20 winch is fixed on the boom; the rope runs along the telescope and over the 5 kg load cell at the boom tip. The AS5600 encoders sit on the stepper motors using rear PCB caps (`encoder_mount.stl`) and shaft centering rings (`magnet_spacer.stl`), each on its own I2C bus, and the MPU6050 has a fourth bus, all with 4.7 kΩ pull-ups. Four FSRs under the outrigger pads use the ESP32's ADC1. The Mega drives the three steppers through A4988 drivers on a RAMPS 1.4; the ESP32 drives the winch through a DRV8833 whose sleep pin is on GPIO4. The 12 V supply powers the RAMPS and the three steppers. The ESP32 is powered over USB, and its 5 V pin feeds the DRV8833 (winch) and the boom-tip board. The electronics sit on one protoboard with JST connectors, and the boom-tip board filters the sensor supply. Pins, cables, and CAD/print parts: [hardware/hardware.md](hardware/hardware.md), [hardware/connections.md](hardware/connections.md), [hardware/wiring_diagram.pdf](hardware/wiring_diagram.pdf), and [images/cad_renders_labeled/components_index.pdf](images/cad_renders_labeled/components_index.pdf).
 
 ### Software Implementation
 
@@ -266,44 +220,53 @@ The ESP32 firmware (`software/firmware/esp32_mainv2`) runs six FreeRTOS tasks: s
 advanced-sli-crane-system-personal-repo/
 │
 ├── README.md
+├── CITATION.cff
+├── .zenodo.json
 ├── docs/
 │   ├── project_status_report.md
 │   ├── software_design_plan.md
-│   ├── sensor_issues_2026-10-10.md
-│   └── reviews/           (college review sheets + Review 2 geotag photos)
+│   └── sensor_issues_2026-10-10.md
 │
-├── data/                  (paper test recordings E1-E11, manifest.csv)
+├── data/                        (paper test recordings E1-E11, manifest.csv, analysis/)
 │
 ├── hardware/
+│   ├── all_3dprints.3mf         (7 pre-arranged Creality Print plates)
 │   ├── connections.md
 │   ├── hardware.md
-│   └── cad_model/         (OpenSLI.f3d, OpenSLI.step, part STLs, disc DXFs)
+│   ├── wiring_diagram.pdf
+│   ├── boom_tip_board.pdf
+│   └── cad_model/               (OpenSLI.f3d, OpenSLI.step, 27 part STLs, 2 disc DXFs)
 │
 ├── software/
 │   ├── firmware/
-│   │   ├── esp32_mainv2/      (current ESP32 firmware)
-│   │   ├── esp32_main/        (first firmware)
-│   │   ├── mega_executor/     (Arduino Mega stepper executor)
-│   │   └── host_tests/
+│   │   ├── esp32_mainv2/        (current ESP32 firmware)
+│   │   ├── esp32_main/          (first firmware)
+│   │   ├── esp32_nov9/          (9 Nov EMI diagnostic snapshot)
+│   │   ├── mega_executor/       (Arduino Mega stepper executor)
+│   │   └── host_tests/          (714 unit tests)
 │   ├── sli_desktop/
-│   │   ├── backend/           (FastAPI)
-│   │   └── dashboard/         (React + Vite)
-│   └── test_codes/            (single-sensor test sketches)
+│   │   ├── backend/             (FastAPI + 58 pytest tests)
+│   │   └── dashboard/           (React + Vite)
+│   └── test_codes/              (single-sensor bring-up sketches)
 │
 ├── images/
+│   ├── cad_renders/             (raw Fusion 360 exploded & section renders)
+│   ├── cad_renders_labeled/     (labeled renders + components_index.pdf)
+│   ├── slicer/                  (Plates 1-7 & print summary stats)
+│   ├── photos/                  (build close-ups & test photos)
+│   ├── videos/                  (demo and test clips)
 │   ├── system_architecture_v2.png
 │   ├── circuit_diagram.png
 │   ├── flowchart.png
-│   ├── dashboard_*.jpg
-│   ├── photos/            (build and test photos)
-│   └── videos/            (demo and test clips)
+│   ├── ui_crane.jpg
+│   └── dashboard_*.jpg
 │
 ├── reference/
-│   └── reference papers/  (list of papers; PDFs not redistributed)
+│   └── reference papers/        (bibliography; PDFs not redistributed)
 │
-├── LICENSE                (MIT: firmware + software)
-├── LICENSE-HARDWARE       (CERN-OHL-P v2: hardware/)
-└── LICENSE-DOCS-DATA      (CC BY 4.0: docs, images, data)
+├── LICENSE                      (MIT: firmware + software)
+├── LICENSE-HARDWARE             (CERN-OHL-P v2: hardware/)
+└── LICENSE-DOCS-DATA            (CC BY 4.0: docs, images, data)
 ````
 
 ---
@@ -370,7 +333,7 @@ Full methods and numbers are in the two papers; [data/README.md](data/README.md)
 ![The OpenASLI crane with its counterweights](images/photos/final_build_front_1.jpg)
 ![Dashboard](images/ui_crane.jpg)
 
-More build and test photos are in [images/photos](images/photos) and the Review 2 photos are in [docs/reviews](docs/reviews). Video: [project demo on YouTube](https://www.youtube.com/watch?v=u0mv6QGTxTg). Short test clips are in [images/videos](images/videos).
+More build close-ups, PCB photos, and test photos are in [images/photos](images/photos); labeled exploded CAD renders and slicer plates are in [images/cad_renders_labeled](images/cad_renders_labeled) and [images/slicer](images/slicer). Video: [project demo on YouTube](https://www.youtube.com/watch?v=u0mv6QGTxTg). Short test clips are in [images/videos](images/videos).
 
 ---
 
@@ -402,22 +365,17 @@ More build and test photos are in [images/photos](images/photos) and the Review 
 
 ## Future Scope
 
-1. Improve dashboard ergonomics (Review 2 feedback)
+1. Improve dashboard ergonomics and layout
 2. Hardware E-stop on the 12 V supply, lift-axis limit switches, turntable hold-down rollers
 3. Rope-angle load correction, boom-encoder calibration cross-checked with the IMU, stability-based chart and tipping limit in the cut logic
 4. Operator scoring, learned tipping prediction and trials on a real crane
 
 ---
 
-## Research Paper / Publication
+## Related Manuscripts
 
-| Item                      | Details                                                   |
-| ------------------------- | --------------------------------------------------------- |
-| Paper Title               |                                                           |
-| Conference / Journal Name |                                                           |
-| Paper Status              | Not Started / Drafting / Submitted / Accepted / Published |
-| Submission Date           |                                                           |
-| Paper Link                |                                                           |
+1. **Testbed & Open Hardware (target: *HardwareX*):** *An open-source, low-cost instrumented telescopic crane testbed for load-safety and anti-sway experiments* (companion hardware paper documenting CAD, BOM, build, and sensor/axis characterization).
+2. **Safe Load Indicator Control Logic (target: IEEE CONECCT 2027):** *A Safe Load Indicator with Look-Ahead Motion Cut-Off, Tested on a Scale Telescopic Crane* (look-ahead cut rules, fault handling, and comparative overshoot experiments).
 
 ---
 
@@ -438,47 +396,10 @@ More build and test photos are in [images/photos](images/photos) and the Review 
 
 ---
 
-## Repository Update Guidelines
-
-Each student team must update the GitHub repository regularly.
-
-Minimum expected updates:
-
-* Update README every week.
-* Push code changes regularly.
-* Upload circuit diagrams, CAD files, PCB files, reports and presentations.
-* Add weekly progress in the progress table.
-* Maintain proper folder structure.
-* Do not upload unnecessary temporary files.
-* Each major update should have a meaningful commit message.
-
-Example commit messages:
-
-````text
-Added problem statement and objectives
-Updated system architecture diagram
-Added sensor interfacing code
-Updated weekly progress for Week 3
-Added testing results and prototype images
-````
-
----
-
-## Declaration
-
-We declare that this project work is carried out by our team as part of the BE Capstone Project. The work will be regularly updated on GitHub and all references used will be properly cited.
-
----
-
 ## License
 
-This project is for academic use only.
+This repository uses three open-source licenses matching the *HardwareX* / OSHWA-compliant split:
 
-Optional:
-
-````text
-MIT License / Creative Commons / Institute Use Only
-````
-
-````
-````
+- **Hardware (`hardware/`):** CERN Open Hardware Licence Version 2 - Permissive (`CERN-OHL-P-2.0`) — see [LICENSE-HARDWARE](LICENSE-HARDWARE)
+- **Firmware & Software (`software/`):** MIT License — see [LICENSE](LICENSE)
+- **Documentation, Images & Datasets (`docs/`, `images/`, `data/`):** Creative Commons Attribution 4.0 International (`CC BY 4.0`) — see [LICENSE-DOCS-DATA](LICENSE-DOCS-DATA)
