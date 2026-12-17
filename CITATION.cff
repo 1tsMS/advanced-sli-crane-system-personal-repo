@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this hardware, software or data, please cite it as below."
 title: "OpenASLI Crane: an open-source instrumented telescopic crane testbed for load-safety and anti-sway experiments"
-version: 1.0.0
+version: 1.1.0
 license: [CERN-OHL-P-2.0, MIT, CC-BY-4.0]
 repository-code: "https://github.com/1tsMS/advanced-sli-crane-system-personal-repo"
 authors:

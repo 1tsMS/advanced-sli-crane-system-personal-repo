@@ -6,7 +6,7 @@ Bench-scale model of a truck-mounted telescopic crane, 220 × 150 × 263 mm and 
 
 | Axis | Drive | Range |
 |---|---|---|
-| Swing | NEMA17 with a 20:1 printed cycloidal gearbox | Turntable on four 608ZZ bearings on pillars |
+| Swing | NEMA17 with a 20:1 printed cycloidal gearbox (adapted under CC BY from [thing:4604783](https://www.thingiverse.com/thing:4604783) by Dan Royer / i-make-robots) | Turntable on four 608ZZ bearings on pillars |
 | Boom | NEMA17 turning a T8 leadscrew on a pivoting mount | 0 to 50° |
 | Telescope | NEMA17 with a T8 leadscrew (8 mm lead) inside the boom | 0 to 45 mm working, 50 mm mechanical |
 | Winch | N20 gear motor with encoder | Rope runs along the boom to the load cell at the tip |

@@ -375,7 +375,7 @@ More build close-ups, PCB photos, and test photos are in [images/photos](images/
 ## Related Manuscripts
 
 1. **Testbed & Open Hardware (target: *HardwareX*):** *An open-source, low-cost instrumented telescopic crane testbed for load-safety and anti-sway experiments* (companion hardware paper documenting CAD, BOM, build, and sensor/axis characterization).
-2. **Safe Load Indicator Control Logic (target: IEEE CONECCT 2027):** *A Safe Load Indicator with Look-Ahead Motion Cut-Off, Tested on a Scale Telescopic Crane* (look-ahead cut rules, fault handling, and comparative overshoot experiments).
+2. **Safe Load Indicator Control Logic (target: IEEE GIEST 2027):** *A Safe Load Indicator with Look-Ahead Motion Cut-Off, Tested on a Scale Telescopic Crane* (look-ahead cut rules, fault handling, and comparative overshoot experiments).
 
 ---
 
@@ -400,6 +400,6 @@ More build close-ups, PCB photos, and test photos are in [images/photos](images/
 
 This repository uses three open-source licenses matching the *HardwareX* / OSHWA-compliant split:
 
-- **Hardware (`hardware/`):** CERN Open Hardware Licence Version 2 - Permissive (`CERN-OHL-P-2.0`) — see [LICENSE-HARDWARE](LICENSE-HARDWARE)
+- **Hardware (`hardware/`):** CERN Open Hardware Licence Version 2 - Permissive (`CERN-OHL-P-2.0`) — see [LICENSE-HARDWARE](LICENSE-HARDWARE). The 20:1 swing cycloidal gearbox (`P6`–`P11`) is adapted under `CC BY` from [Thingiverse thing:4604783](https://www.thingiverse.com/thing:4604783) by Dan Royer (`i-make-robots`).
 - **Firmware & Software (`software/`):** MIT License — see [LICENSE](LICENSE)
 - **Documentation, Images & Datasets (`docs/`, `images/`, `data/`):** Creative Commons Attribution 4.0 International (`CC BY 4.0`) — see [LICENSE-DOCS-DATA](LICENSE-DOCS-DATA)
